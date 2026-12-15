@@ -37,38 +37,40 @@ class _TarotAppState extends State<TarotApp> {
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget _app(Widget home) => MaterialApp(
     debugShowCheckedModeBanner: false,
     title: '사주 타로',
     locale: const Locale('ko'),
     supportedLocales: const [Locale('ko')],
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
     theme: appTheme(),
-    home: FutureBuilder<TarotDeck>(
-      future: _boot,
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          return Scaffold(body: Center(child: TextButton(
-            onPressed: () => setState(() => _boot = _initialize()),
-            child: const Text('앱 다시 불러오기'),
-          )));
-        }
-        if (!snapshot.hasData) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
-        }
-        return MultiProvider(
-          providers: [
-            ChangeNotifierProvider.value(value: _settings),
-            ChangeNotifierProvider(create: (_) => HistoryStore()),
-            Provider.value(value: snapshot.requireData),
-            Provider(create: (_) => http.Client(), dispose: (_, client) => client.close()),
-            Provider(create: (context) => GeminiService(context.read<http.Client>())),
-          ],
-          child: const _Home(),
-        );
-      },
-    ),
+    home: home,
+  );
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<TarotDeck>(
+    future: _boot,
+    builder: (context, snapshot) {
+      if (snapshot.hasError) {
+        return _app(Scaffold(body: Center(child: TextButton(
+          onPressed: () => setState(() => _boot = _initialize()),
+          child: const Text('앱 다시 불러오기'),
+        ))));
+      }
+      if (!snapshot.hasData) {
+        return _app(const Scaffold(body: Center(child: CircularProgressIndicator())));
+      }
+      return MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: _settings),
+          ChangeNotifierProvider(create: (_) => HistoryStore()),
+          Provider.value(value: snapshot.requireData),
+          Provider(create: (_) => http.Client(), dispose: (_, client) => client.close()),
+          Provider(create: (context) => GeminiService(context.read<http.Client>())),
+        ],
+        child: _app(const _Home()),
+      );
+    },
   );
 }
 
