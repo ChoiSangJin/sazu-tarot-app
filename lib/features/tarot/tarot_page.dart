@@ -210,7 +210,7 @@ class _DrawPageState extends State<_DrawPage> {
 }
 
 class TarotDrawCard extends StatelessWidget {
-  const TarotDrawCard({required this.drawn, required this.revealed, required this.reveal});
+  const TarotDrawCard({super.key, required this.drawn, required this.revealed, required this.reveal});
   final DrawnCard drawn;
   final bool revealed;
   final VoidCallback reveal;
