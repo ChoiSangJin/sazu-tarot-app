@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../tarot/gemini_service.dart';
+import 'gemini_model.dart';
 import 'settings_store.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -12,7 +14,11 @@ class SettingsPage extends StatefulWidget {
 
 class _SettingsPageState extends State<SettingsPage> {
   late final TextEditingController _key;
+  static const _custom = 'custom';
+  late final TextEditingController _customModel;
   late String _model;
+  String? _modelError;
+  bool _loadingModels = false;
   bool _visible = false;
   bool _saving = false;
 
@@ -21,20 +27,31 @@ class _SettingsPageState extends State<SettingsPage> {
     super.initState();
     final settings = context.read<SettingsStore>();
     _key = TextEditingController(text: settings.apiKey);
-    _model = settings.model;
+    final isPreset = geminiModelPresets.contains(settings.model);
+    _model = isPreset ? settings.model : _custom;
+    _customModel = TextEditingController(text: isPreset ? '' : settings.model);
   }
 
   @override
   void dispose() {
     _key.dispose();
+    _customModel.dispose();
     super.dispose();
   }
 
   Future<void> _save() async {
-    setState(() => _saving = true);
+    final model = parseGeminiModel(_model == _custom ? _customModel.text : _model);
+    if (model == null) {
+      setState(() => _modelError = 'gemini-로 시작하는 모델 ID를 입력하세요.');
+      return;
+    }
+    setState(() {
+      _modelError = null;
+      _saving = true;
+    });
     String message;
     try {
-      await context.read<SettingsStore>().save(_key.text, _model);
+      await context.read<SettingsStore>().save(_key.text, model);
       message = '설정을 저장했어요.';
     } catch (_) {
       message = '설정을 저장할 수 없어요. 다시 시도해 주세요.';
@@ -42,6 +59,47 @@ class _SettingsPageState extends State<SettingsPage> {
     if (!mounted) return;
     setState(() => _saving = false);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _findModels() async {
+    setState(() => _loadingModels = true);
+    try {
+      final models = await context.read<GeminiService>().listGenerationModels(_key.text);
+      if (!mounted) return;
+      final selected = await showDialog<String>(
+        context: context,
+        builder: (context) => SimpleDialog(
+          title: const Text('내 키로 사용 가능한 모델'),
+          children: [
+            if (models.isEmpty)
+              const Padding(
+                padding: EdgeInsets.all(20),
+                child: Text('이 키에 표시되는 Gemini 생성 모델이 없어요.'),
+              ),
+            for (final model in models)
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(context, model),
+                child: Text(model),
+              ),
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('닫기'),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || selected == null) return;
+      setState(() {
+        _model = geminiModelPresets.contains(selected) ? selected : _custom;
+        if (_model == _custom) _customModel.text = selected;
+        _modelError = null;
+      });
+    } on GeminiException catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.message)));
+    } finally {
+      if (mounted) setState(() => _loadingModels = false);
+    }
   }
 
   @override
@@ -57,7 +115,7 @@ class _SettingsPageState extends State<SettingsPage> {
         obscureText: !_visible,
         autocorrect: false,
         enableSuggestions: false,
-        enabled: !_saving,
+        enabled: !_saving && !_loadingModels,
         decoration: InputDecoration(
           labelText: 'Gemini API 키',
           suffixIcon: IconButton(
@@ -69,17 +127,50 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
       const SizedBox(height: 16),
       DropdownButtonFormField<String>(
+        key: ValueKey(_model),
+        isExpanded: true,
         initialValue: _model,
         decoration: const InputDecoration(labelText: 'Gemini 모델'),
         items: [
-          for (final model in SettingsStore.models)
-            DropdownMenuItem(value: model, child: Text(model)),
+          for (final model in geminiModelPresets)
+            DropdownMenuItem(
+              value: model,
+              child: Text(model == defaultGeminiModel ? '$model (기본값)' : model),
+            ),
+          const DropdownMenuItem(value: _custom, child: Text('직접 입력')),
         ],
-        onChanged: _saving ? null : (model) => setState(() => _model = model!),
+        onChanged: _saving || _loadingModels ? null : (value) {
+          if (value == null) return;
+          setState(() {
+            _model = value;
+            _modelError = null;
+          });
+        },
       ),
-      const SizedBox(height: 24),
+      if (_model == _custom) ...[
+        const SizedBox(height: 12),
+        TextField(
+          controller: _customModel,
+          enabled: !_saving && !_loadingModels,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: InputDecoration(
+            labelText: 'Gemini 모델 ID',
+            errorText: _modelError,
+          ),
+          onChanged: (_) {
+            if (_modelError != null) setState(() => _modelError = null);
+          },
+        ),
+      ],
+      const SizedBox(height: 12),
+      OutlinedButton(
+        onPressed: _saving || _loadingModels ? null : _findModels,
+        child: Text(_loadingModels ? '모델 찾는 중…' : '내 키로 사용 가능한 모델 찾기'),
+      ),
+      const SizedBox(height: 12),
       FilledButton(
-        onPressed: _saving ? null : _save,
+        onPressed: _saving || _loadingModels ? null : _save,
         child: Text(_saving ? '저장 중…' : '설정 저장'),
       ),
       const SizedBox(height: 12),

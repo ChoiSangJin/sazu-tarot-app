@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../settings/gemini_model.dart';
 import 'models.dart';
 
 class GeminiException implements Exception {
@@ -39,6 +40,55 @@ class GeminiService {
     },
   };
 
+  Future<List<String>> listGenerationModels(String key) async {
+    if (key.trim().isEmpty) {
+      throw const GeminiException('Gemini API 키를 입력해 주세요.');
+    }
+    final models = <String>{};
+    final seenTokens = <String>{};
+    String? pageToken;
+    try {
+      do {
+        final response = await client.get(
+          Uri.https('generativelanguage.googleapis.com', '/v1beta/models', {
+            'pageSize': '100',
+            'pageToken': ?pageToken,
+          }),
+          headers: {'x-goog-api-key': key.trim()},
+        ).timeout(const Duration(seconds: 15));
+        if (response.statusCode != 200) {
+          throw GeminiException(switch (response.statusCode) {
+            400 || 401 || 403 => '모델 목록 요청이 거절됐어요. API 키와 접근 권한을 확인해 주세요.',
+            429 => '요청 한도에 도달했어요. 잠시 후 다시 시도해 주세요.',
+            _ => 'Gemini 모델 목록을 불러올 수 없어요. 다시 시도해 주세요.',
+          });
+        }
+        final data = jsonDecode(utf8.decode(response.bodyBytes)) as Map;
+        for (final item in (data['models'] as List? ?? const []).cast<Map>()) {
+          final name = item['name'];
+          final methods = item['supportedGenerationMethods'];
+          if (name is String && methods is List && methods.contains('generateContent')) {
+            final model = parseGeminiModel(name);
+            if (model != null) models.add(model);
+          }
+        }
+        pageToken = data['nextPageToken'] as String?;
+        if (pageToken != null && !seenTokens.add(pageToken)) {
+          throw const FormatException('Repeated model page token');
+        }
+      } while (pageToken != null && pageToken.isNotEmpty);
+    } on TimeoutException {
+      throw const GeminiException('모델 목록 응답 시간이 초과됐어요.');
+    } on http.ClientException {
+      throw const GeminiException('Gemini에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.');
+    } on FormatException {
+      throw const GeminiException('Gemini 모델 목록을 읽을 수 없어요.');
+    } on TypeError {
+      throw const GeminiException('Gemini 모델 목록을 읽을 수 없어요.');
+    }
+    return models.toList()..sort();
+  }
+
   Future<TarotReading> interpret({
     required String key,
     required String model,
@@ -48,14 +98,15 @@ class GeminiService {
     if (key.trim().isEmpty) {
       throw const GeminiException('설정에서 Gemini API 키를 저장해 주세요.');
     }
-    if (!RegExp(r'^gemini-[a-zA-Z0-9.-]+$').hasMatch(model)) {
+    final modelId = parseGeminiModel(model);
+    if (modelId == null) {
       throw const GeminiException('설정에서 Gemini 모델명을 확인해 주세요.');
     }
 
     try {
       final response = await client.post(
         Uri.https('generativelanguage.googleapis.com',
-            '/v1beta/models/$model:generateContent'),
+            '/v1beta/models/$modelId:generateContent'),
         headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
         body: jsonEncode({
           'systemInstruction': {
@@ -84,7 +135,7 @@ class GeminiService {
       if (response.statusCode != 200) {
         throw GeminiException(switch (response.statusCode) {
           400 || 401 || 403 => 'Gemini 요청이 거절됐어요. API 키와 모델 설정을 확인해 주세요.',
-          404 => '선택한 Gemini 모델을 사용할 수 없어요. 설정에서 다른 모델을 선택해 주세요.',
+          404 => '선택한 Gemini 모델을 사용할 수 없어요. 설정에서 ‘내 키로 사용 가능한 모델 찾기’를 눌러 다른 모델을 선택해 주세요.',
           429 => 'Gemini 사용 한도에 도달했어요. 잠시 후 다시 시도해 주세요.',
           >= 500 => 'Gemini 서비스가 일시적으로 응답하지 않아요. 잠시 후 다시 시도해 주세요.',
           _ => 'Gemini 요청에 실패했어요. 다시 시도해 주세요.',
