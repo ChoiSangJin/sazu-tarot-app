@@ -9,6 +9,7 @@ import '../settings/settings_store.dart';
 import 'gemini_service.dart';
 import 'models.dart';
 import 'result_page.dart';
+import 'tarot_card_art.dart';
 
 class TarotPage extends StatefulWidget {
   const TarotPage({super.key, required this.openSettings});
@@ -74,7 +75,7 @@ class _TarotPageState extends State<TarotPage> {
             border: Border.all(color: border),
             borderRadius: BorderRadius.circular(24),
             gradient: const RadialGradient(
-              radius: 1.25, colors: [Color(0xFF2B2350), background],
+              radius: 1.25, colors: [lavender, background],
             ),
           ),
           child: const Center(child: _CardEmblem(size: 100)),
@@ -185,7 +186,12 @@ class _DrawPageState extends State<_DrawPage> {
             children: [
               for (final (index, drawn) in widget.cards.indexed)
                 SizedBox(
-                  width: math.min(160.0, (constraints.maxWidth - 12) / 2),
+                  width: math.min(
+                    160.0,
+                    widget.cards.length == 1
+                        ? constraints.maxWidth
+                        : (constraints.maxWidth - 24) / 3,
+                  ),
                   child: TarotDrawCard(
                     drawn: drawn, revealed: _revealed.contains(index),
                     reveal: () => setState(() => _revealed.add(index)),
@@ -231,45 +237,34 @@ class TarotDrawCard extends StatelessWidget {
           label: revealed ? null : '${drawn.position} 카드 뒤집기',
           child: InkWell(
             onTap: revealed ? null : reveal,
-            child: SizedBox(
-              height: 186,
-              child: Center(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 260),
-                  transitionBuilder: (child, animation) => ScaleTransition(
-                    alignment: Alignment.center, scale: animation, child: child,
-                  ),
-                  child: revealed
-                    ? Padding(
+            child: AspectRatio(
+              aspectRatio: 0.62,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 260),
+                child: revealed
+                    ? TarotCardArt(
                         key: const ValueKey('front'),
-                        padding: const EdgeInsets.all(10),
-                        child: Column(mainAxisSize: MainAxisSize.min, children: [
-                          Transform.rotate(angle: drawn.reversed ? math.pi : 0,
-                              child: const Icon(Icons.auto_awesome, color: gold)),
-                          const SizedBox(height: 7),
-                          Text(drawn.card.name, textAlign: TextAlign.center, maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context).textTheme.titleSmall),
-                          const SizedBox(height: 7),
-                          DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF2B2350),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                              child: Text(drawn.direction, style: Theme.of(context).textTheme.labelSmall),
-                            ),
-                          ),
-                        ]),
+                        card: drawn.card,
+                        reversed: drawn.reversed,
                       )
-                    : const _CardEmblem(key: ValueKey('back'), size: 68),
-                ),
+                    : const ColoredBox(
+                        key: ValueKey('back'),
+                        color: lavender,
+                        child: SizedBox.expand(
+                          child: Center(child: _CardEmblem(size: 68)),
+                        ),
+                      ),
               ),
             ),
           ),
         ),
       ),
+      if (revealed) ...[
+        const SizedBox(height: 8),
+        Text(drawn.card.name, textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleSmall),
+        Text(drawn.direction, style: const TextStyle(color: muted)),
+      ],
     ],
   );
 }
