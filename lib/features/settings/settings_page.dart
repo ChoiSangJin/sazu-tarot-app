@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../tarot/gemini_service.dart';
@@ -13,6 +14,8 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
+  static const _links = MethodChannel('sazu_tarot/links');
+
   late final TextEditingController _key;
   static const _custom = 'custom';
   late final TextEditingController _customModel;
@@ -37,6 +40,20 @@ class _SettingsPageState extends State<SettingsPage> {
     _key.dispose();
     _customModel.dispose();
     super.dispose();
+  }
+
+  Future<void> _openApiKeyPage() async {
+    try {
+      if (await _links.invokeMethod<bool>('openGeminiApiKey') == true) {
+        return;
+      }
+    } on PlatformException {
+      // Show the same fallback when Android cannot open a browser.
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('브라우저에서 aistudio.google.com/apikey를 열어 주세요.')),
+    );
   }
 
   Future<void> _save() async {
@@ -109,7 +126,13 @@ class _SettingsPageState extends State<SettingsPage> {
       Text('Gemini 연결', style: Theme.of(context).textTheme.headlineSmall),
       const SizedBox(height: 8),
       const Text('Google AI Studio에서 발급한 키를 입력하세요. 풀이를 요청할 때 질문과 뽑은 카드 정보가 Gemini로 전송됩니다.'),
-      const SizedBox(height: 24),
+      const SizedBox(height: 12),
+      OutlinedButton.icon(
+        onPressed: _openApiKeyPage,
+        icon: const Icon(Icons.open_in_new),
+        label: const Text('Gemini API 키 발급'),
+      ),
+      const SizedBox(height: 16),
       TextField(
         controller: _key,
         obscureText: !_visible,

@@ -1,6 +1,6 @@
 # 사주 타로
 
-Flutter로 만든 Android ARM64 타로 앱입니다. 질문과 카드 정보는 풀이를 요청할 때 Gemini에 전송됩니다. 설정은 기기 SharedPreferences에, 풀이 기록은 SQLite에 저장됩니다.
+Flutter로 만든 Android ARM64 타로 앱입니다. 오늘의 타로는 API 키 없이 하루 한 장의 카드와 운세를 보여 줍니다. 질문과 카드 정보는 풀이를 요청할 때 Gemini에 전송됩니다. 설정은 기기 SharedPreferences에, 풀이 기록은 SQLite에 저장됩니다.
 
 ## 프로젝트 구조
 
@@ -9,6 +9,7 @@ lib/
   main.dart
   app/theme.dart
   features/
+    daily/       # 키 없이 보는 오늘의 타로·운세
     tarot/       # 카드 덱, Gemini REST, 질문·뽑기·풀이 화면
     history/     # SQLite 기록, 목록과 삭제
     settings/    # Gemini 키와 모델
@@ -33,7 +34,7 @@ flutter test
 flutter run
 ```
 
-앱 설정에 Google AI Studio에서 발급한 Gemini API 키를 저장하세요. 기본 모델은 `gemini-4-hydrogen`입니다. 키에서 해당 모델을 사용할 수 없으면 **내 키로 사용 가능한 모델 찾기**를 누르거나 **직접 입력**을 선택해 모델 ID를 저장하세요. 목록은 Gemini API가 현재 키에 대해 반환한 생성 모델을 표시합니다.
+앱 설정에서 **Gemini API 키 발급**을 누르면 브라우저에 Google AI Studio 키 관리 페이지가 열립니다. 발급한 키를 앱에 붙여 넣고 **설정 저장**을 누르세요. 기본 모델은 `gemini-4-hydrogen`입니다. 키에서 해당 모델을 사용할 수 없으면 **내 키로 사용 가능한 모델 찾기**를 누르거나 **직접 입력**을 선택해 모델 ID를 저장하세요. 목록은 Gemini API가 현재 키에 대해 반환한 생성 모델을 표시합니다.
 
 ## 서명된 ARM64 APK
 

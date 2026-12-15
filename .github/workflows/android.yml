@@ -40,7 +40,17 @@ jobs:
       - run: flutter test
       - name: Build debug APK
         if: github.event_name == 'pull_request'
-        run: flutter build apk --debug --target-platform android-arm64
+        shell: bash
+        run: |
+          status=0
+          flutter build apk --debug --target-platform android-arm64 > "$RUNNER_TEMP/debug-build.txt" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/debug-build.txt"
+          if (( status != 0 )); then
+            while IFS= read -r line; do
+              printf '::error::%s\n' "${line//%/%25}"
+            done < <(tail -45 "$RUNNER_TEMP/debug-build.txt")
+          fi
+          exit "$status"
 
   release:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

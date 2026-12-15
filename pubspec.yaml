@@ -1,7 +1,7 @@
 name: sazu_tarot_app
 description: 기기에서 기록을 관리하는 한국어 타로 앱
 publish_to: none
-version: 1.0.1+2
+version: 1.0.2+3
 environment:
   sdk: ^3.9.0
 dependencies:
