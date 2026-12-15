@@ -1,6 +1,6 @@
-# 사주 타로
+# 별빛 타로
 
-Flutter로 만든 Android ARM64 타로 앱입니다. 오늘의 타로는 API 키 없이 하루 한 장의 카드와 운세를 보여 줍니다. 질문과 카드 정보는 풀이를 요청할 때 Gemini에 전송됩니다. 설정은 기기 SharedPreferences에, 풀이 기록은 SQLite에 저장됩니다.
+오늘의 운세 · 타로 · 별자리. Android ARM64 앱입니다. 오늘의 한 줄 운세, 타로 한 장, 별자리 운세는 API 키 없이 볼 수 있습니다. 별자리는 한 번 고르면 기기에 저장되며 맞춤형 타로 기록은 타로 탭에서 열 수 있습니다. 질문과 카드 정보는 풀이를 요청할 때 Gemini에 전송됩니다. 설정은 기기 SharedPreferences에, 풀이 기록은 SQLite에 저장됩니다.
 
 ## 프로젝트 구조
 
@@ -9,6 +9,7 @@ lib/
   main.dart
   app/theme.dart
   features/
+    zodiac/      # 별자리 선택과 오프라인 별자리 운세
     daily/       # 키 없이 보는 오늘의 타로·운세
     tarot/       # 카드 덱, Gemini REST, 질문·뽑기·풀이 화면
     history/     # SQLite 기록, 목록과 삭제
@@ -21,7 +22,7 @@ android/         # Android 앱 및 릴리즈 서명 설정
 test/            # 덱 및 Gemini 서비스 검증
 ```
 
-사주와 오늘의 운세는 `lib/features/`에 각 기능을 추가하고 `lib/main.dart`의 탐색 메뉴에 연결할 수 있습니다. 의존성과 폰트 및 아이콘 설정은 [pubspec.yaml](pubspec.yaml)에서 확인할 수 있습니다.
+의존성과 폰트 및 아이콘 설정은 [pubspec.yaml](pubspec.yaml)에서 확인할 수 있습니다.
 
 ## 개발 실행
 
