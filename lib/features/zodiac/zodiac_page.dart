@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 import '../../app/theme.dart';
 import '../settings/settings_store.dart';
+import 'animal_sign.dart';
 import 'zodiac.dart';
 
 class ZodiacPage extends StatefulWidget {
@@ -14,40 +16,125 @@ class ZodiacPage extends StatefulWidget {
   State<ZodiacPage> createState() => _ZodiacPageState();
 }
 
+typedef _Sign = ({String label, String asset, String? dates, String tip});
+
 class _ZodiacPageState extends State<ZodiacPage> {
+  bool _animal = false;
   bool _saving = false;
 
-  Future<void> _select(Zodiac sign) async {
+  Future<void> _save(Future<void> Function() save) async {
     setState(() => _saving = true);
     try {
-      await context.read<SettingsStore>().saveZodiac(sign);
+      await save();
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('별자리를 저장할 수 없어요. 다시 시도해 주세요.')),
+        const SnackBar(content: Text('선택을 저장할 수 없어요. 다시 시도해 주세요.')),
       );
     } finally {
       if (mounted) setState(() => _saving = false);
     }
   }
 
+  Future<void> _chooseBirthYear() async {
+    final form = GlobalKey<FormState>();
+    var year = 0;
+    final result = await showDialog<int>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('출생연도로 띠 찾기'),
+        content: Form(
+          key: form,
+          child: TextFormField(
+            autofocus: true,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(
+              labelText: '출생연도',
+              hintText: '예: 1996',
+              helperText: '양력 1월 1일 기준으로 계산해요.',
+            ),
+            validator: (value) {
+              final input = int.tryParse(value?.trim() ?? '');
+              return input == null || input < 1900 || input > widget.date.year
+                  ? '1900년부터 올해까지 입력하세요.'
+                  : null;
+            },
+            onSaved: (value) => year = int.parse(value!.trim()),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('취소')),
+          FilledButton(
+            onPressed: () {
+              if (!form.currentState!.validate()) return;
+              form.currentState!.save();
+              Navigator.pop(context, year);
+            },
+            child: const Text('띠 선택'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || result == null) return;
+    final settings = context.read<SettingsStore>();
+    await _save(() => settings.saveAnimalSign(AnimalSign.fromBirthYear(result)));
+  }
+
   @override
   Widget build(BuildContext context) {
-    final sign = context.select((SettingsStore settings) => settings.zodiac);
+    final settings = context.watch<SettingsStore>();
+    final zodiac = settings.zodiac;
+    final animal = settings.animalSign;
+    final selected = _animal ? animal?.index : zodiac?.index;
+    final kind = _animal ? '띠' : '별자리';
+    final signs = <_Sign>[
+      if (_animal)
+        for (final sign in AnimalSign.values)
+          (label: sign.label, asset: 'assets/fortune/animals/${sign.name}.svg', dates: null, tip: sign.tip)
+      else
+        for (final sign in Zodiac.values)
+          (label: sign.label, asset: 'assets/fortune/western/${sign.name}.svg', dates: sign.dates, tip: sign.tip),
+    ];
     final theme = Theme.of(context).textTheme;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
       children: [
+        SegmentedButton<bool>(
+          segments: const [
+            ButtonSegment(value: false, label: Text('별자리 운세')),
+            ButtonSegment(value: true, label: Text('띠별 운세')),
+          ],
+          selected: {_animal},
+          onSelectionChanged: _saving ? null : (selection) {
+            setState(() => _animal = selection.single);
+          },
+        ),
+        const SizedBox(height: 18),
         Text(MaterialLocalizations.of(context).formatFullDate(widget.date),
             style: theme.labelLarge?.copyWith(color: muted)),
         const SizedBox(height: 14),
-        if (sign == null)
-          Text('내 별자리를 선택해 보세요', style: theme.headlineSmall)
+        if (selected == null)
+          Text('내 $kind 선택', style: theme.headlineSmall)
         else
-          _FortuneCard(sign: sign, date: widget.date),
-        const SizedBox(height: 26),
-        if (sign != null) ...[
-          Text('별자리 바꾸기', style: theme.titleMedium),
+          _FortuneCard(
+            sign: signs[selected],
+            fortune: _animal
+                ? dailyAnimalFortune(widget.date, animal!)
+                : dailyFortune(widget.date, sign: zodiac),
+          ),
+        const SizedBox(height: 20),
+        if (_animal) ...[
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton(
+              onPressed: _saving ? null : _chooseBirthYear,
+              child: const Text('출생연도로 띠 찾기'),
+            ),
+          ),
+          const SizedBox(height: 10),
+        ],
+        if (selected != null) ...[
+          Text('$kind 바꾸기', style: theme.titleMedium),
           const SizedBox(height: 12),
         ],
         LayoutBuilder(
@@ -62,18 +149,30 @@ class _ZodiacPageState extends State<ZodiacPage> {
               spacing: gap,
               runSpacing: gap,
               children: [
-                for (final option in Zodiac.values)
+                for (final (index, option) in signs.indexed)
                   SizedBox(
                     width: width,
                     child: _SignTile(
                       sign: option,
-                      selected: sign == option,
-                      onTap: _saving || sign == option ? null : () => _select(option),
+                      selected: selected == index,
+                      onTap: _saving || selected == index ? null : () => _save(
+                        () => _animal
+                            ? settings.saveAnimalSign(AnimalSign.values[index])
+                            : settings.saveZodiac(Zodiac.values[index]),
+                      ),
                     ),
                   ),
               ],
             );
           },
+        ),
+        const SizedBox(height: 16),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            onPressed: () => showLicensePage(context: context, applicationName: '별빛 타로'),
+            child: const Text('아이콘 출처 및 라이선스'),
+          ),
         ),
       ],
     );
@@ -81,10 +180,10 @@ class _ZodiacPageState extends State<ZodiacPage> {
 }
 
 class _FortuneCard extends StatelessWidget {
-  const _FortuneCard({required this.sign, required this.date});
+  const _FortuneCard({required this.sign, required this.fortune});
 
-  final Zodiac sign;
-  final DateTime date;
+  final _Sign sign;
+  final String fortune;
 
   @override
   Widget build(BuildContext context) {
@@ -118,14 +217,15 @@ class _FortuneCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(sign.label, style: theme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
-                    Text(sign.dates, style: theme.labelMedium?.copyWith(color: muted)),
+                    if (sign.dates case final dates?)
+                      Text(dates, style: theme.labelMedium?.copyWith(color: muted)),
                   ],
                 ),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          Text(dailyFortune(date, sign: sign), style: theme.titleLarge?.copyWith(height: 1.4)),
+          Text(fortune, style: theme.titleLarge?.copyWith(height: 1.4)),
           const SizedBox(height: 14),
           const Divider(),
           const SizedBox(height: 6),
@@ -141,7 +241,7 @@ class _FortuneCard extends StatelessWidget {
 class _SignTile extends StatelessWidget {
   const _SignTile({required this.sign, required this.selected, required this.onTap});
 
-  final Zodiac sign;
+  final _Sign sign;
   final bool selected;
   final VoidCallback? onTap;
 
@@ -167,8 +267,9 @@ class _SignTile extends StatelessWidget {
                 _SignMark(sign: sign, size: 22),
                 Text(sign.label, textAlign: TextAlign.center,
                     style: theme.labelMedium?.copyWith(fontWeight: FontWeight.w600)),
-                Text(sign.dates, textAlign: TextAlign.center,
-                    style: theme.labelSmall?.copyWith(color: muted)),
+                if (sign.dates case final dates?)
+                  Text(dates, textAlign: TextAlign.center,
+                      style: theme.labelSmall?.copyWith(color: muted)),
               ],
             ),
           ),
@@ -181,14 +282,16 @@ class _SignTile extends StatelessWidget {
 class _SignMark extends StatelessWidget {
   const _SignMark({required this.sign, required this.size});
 
-  final Zodiac sign;
+  final _Sign sign;
   final double size;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: Text(
-      '${sign.symbol}\uFE0E',
-      style: TextStyle(fontFamily: 'sans-serif', color: purple, fontSize: size, height: 1.15),
+    child: SvgPicture.asset(
+      sign.asset,
+      width: size,
+      height: size,
+      colorFilter: sign.dates == null ? null : const ColorFilter.mode(purple, BlendMode.srcIn),
     ),
   );
 }

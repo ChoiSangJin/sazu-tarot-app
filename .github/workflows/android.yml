@@ -123,5 +123,5 @@ jobs:
           else
             gh release create "$tag" app-arm64-release.apk app-arm64-release.apk.sha256 \
               --target "$GITHUB_SHA" --title "별빛 타로 ${version%%+*} (${GITHUB_SHA::7})" \
-              --notes "오늘의 운세 · 타로 · 별자리. Android arm64-v8a 서명 APK와 SHA-256 체크섬."
+              --notes "오늘의 운세 · 타로 · 별자리 · 띠별 운세. Android arm64-v8a 서명 APK와 SHA-256 체크섬."
           fi
