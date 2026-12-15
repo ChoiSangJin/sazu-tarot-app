@@ -25,7 +25,18 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter analyze
+      - name: Analyze Dart code
+        shell: bash
+        run: |
+          status=0
+          flutter analyze > "$RUNNER_TEMP/flutter-analyze.txt" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/flutter-analyze.txt"
+          if (( status != 0 )); then
+            while IFS= read -r line; do
+              printf '::error::%s\n' "${line//%/%25}"
+            done < <(grep ' • ' "$RUNNER_TEMP/flutter-analyze.txt")
+          fi
+          exit "$status"
       - run: flutter test
       - name: Build debug APK
         if: github.event_name == 'pull_request'
