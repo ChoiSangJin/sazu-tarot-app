@@ -1,7 +1,7 @@
 name: sazu_tarot_app
-description: 기기에서 기록을 관리하는 한국어 타로 앱
+description: 오늘의 운세, 타로, 별자리를 보는 한국어 앱
 publish_to: none
-version: 1.0.2+3
+version: 1.1.0+4
 environment:
   sdk: ^3.9.0
 dependencies:
