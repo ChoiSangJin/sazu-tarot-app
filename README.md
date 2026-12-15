@@ -73,3 +73,11 @@ dart run flutter_launcher_icons
 카드를 뒤집거나 풀이를 열면 공개 이미지 서버에서 720px 라이더–웨이트–스미스 카드 그림을 불러옵니다. 이미지를 불러오지 못해도 카드 이름과 방향, 풀이를 계속 볼 수 있습니다. 이미지 요청에는 Gemini API 키나 질문을 보내지 않습니다.
 
 그림 Pamela Colman Smith, Rider & Company(1909). 스캔 복원 Steve P. 이미지 출처 [mixvlad/TarotCards](https://github.com/mixvlad/TarotCards/blob/840b84d012c6b74dc1634fa2d00d1b21f5b28093/SOURCES.md).
+
+
+## 별자리·띠별 운세
+
+운세 탭에서 별자리와 띠별 운세를 전환할 수 있습니다. 별자리와 띠는 각각 기기에 저장됩니다. 띠는 직접 선택하거나 출생연도로 찾을 수 있습니다. 간편 계산은 양력 1월 1일 기준이며, 출생연도는 계산에만 쓰이고 저장되지 않습니다. 두 운세는 한국어 문구를 기기 내에서 날짜별로 선택하며 외부 API를 호출하지 않습니다.
+
+- 별자리 SVG는 [Tabler Icons 3.34.1](https://github.com/tabler/tabler-icons/tree/v3.34.1) (MIT)입니다.
+- 띠 SVG는 Twitter, Inc. 및 기여자의 [Twemoji 16.0.1](https://github.com/jdecked/twemoji/tree/v16.0.1) 그래픽입니다. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)이며 SVG 원본을 사용했습니다.

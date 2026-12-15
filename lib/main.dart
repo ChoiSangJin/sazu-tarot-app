@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
@@ -17,7 +19,21 @@ import 'features/tarot/models.dart';
 import 'features/tarot/tarot_page.dart';
 import 'features/zodiac/zodiac_page.dart';
 
-void main() => runApp(const TarotApp());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(
+      const ['Tabler Icons (MIT)'],
+      await rootBundle.loadString('assets/fortune/TABLER-LICENSE.txt'),
+    );
+    yield LicenseEntryWithLineBreaks(
+      const ['Twemoji by Twitter, Inc. and other contributors (CC BY 4.0)'],
+      'https://github.com/jdecked/twemoji\n'
+      'Graphics unchanged.\n\n${await rootBundle.loadString('assets/fortune/TWEMOJI-LICENSE.txt')}',
+    );
+  });
+  runApp(const TarotApp());
+}
 
 class TarotApp extends StatefulWidget {
   const TarotApp({super.key});
@@ -118,7 +134,7 @@ class _HomeState extends State<_Home> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text(const ['별빛 타로', '맞춤형 타로', '별자리 운세', '설정'][_index]),
+      title: Text(const ['별빛 타로', '맞춤형 타로', '운세', '설정'][_index]),
       actions: [
         if (_index == 1)
           IconButton(
@@ -152,7 +168,7 @@ class _HomeState extends State<_Home> {
       destinations: const [
         NavigationDestination(icon: Icon(Icons.wb_twilight), label: '오늘'),
         NavigationDestination(icon: Icon(Icons.auto_awesome_outlined), label: '타로'),
-        NavigationDestination(icon: Icon(Icons.stars_outlined), label: '별자리'),
+        NavigationDestination(icon: Icon(Icons.stars_outlined), label: '운세'),
         NavigationDestination(icon: Icon(Icons.settings_outlined), label: '설정'),
       ],
     ),

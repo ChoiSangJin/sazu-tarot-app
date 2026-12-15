@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../zodiac/animal_sign.dart';
 import '../zodiac/zodiac.dart';
 import 'gemini_model.dart';
 
@@ -9,13 +10,16 @@ class SettingsStore extends ChangeNotifier {
 
   final SharedPreferencesAsync preferences;
 
+  static const _animalKey = 'animal_sign';
   static const _zodiacKey = 'zodiac_sign';
 
   Zodiac? zodiac;
+  AnimalSign? animalSign;
   String apiKey = '';
   String model = defaultGeminiModel;
 
   Future<void> load() async {
+    animalSign = AnimalSign.fromName(await preferences.getString(_animalKey));
     zodiac = Zodiac.fromName(await preferences.getString(_zodiacKey));
     apiKey = await preferences.getString('gemini_api_key') ?? '';
     final savedModel = await preferences.getString('gemini_model');
@@ -24,6 +28,12 @@ class SettingsStore extends ChangeNotifier {
             (savedModel == 'gemini-2.5-flash' && selectionSaved != true)
         ? defaultGeminiModel
         : parseGeminiModel(savedModel) ?? defaultGeminiModel;
+    notifyListeners();
+  }
+
+  Future<void> saveAnimalSign(AnimalSign sign) async {
+    await preferences.setString(_animalKey, sign.name);
+    animalSign = sign;
     notifyListeners();
   }
 
