@@ -33,7 +33,7 @@ flutter test
 flutter run
 ```
 
-앱 설정에 Google AI Studio에서 발급한 Gemini API 키를 저장하세요. 기본 모델은 `gemini-2.5-flash`입니다.
+앱 설정에 Google AI Studio에서 발급한 Gemini API 키를 저장하세요. 기본 모델은 `gemini-4-hydrogen`입니다. 키에서 해당 모델을 사용할 수 없으면 **내 키로 사용 가능한 모델 찾기**를 누르거나 **직접 입력**을 선택해 모델 ID를 저장하세요. 목록은 Gemini API가 현재 키에 대해 반환한 생성 모델을 표시합니다.
 
 ## 서명된 ARM64 APK
 
