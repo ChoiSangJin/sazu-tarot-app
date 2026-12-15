@@ -1,0 +1,106 @@
+name: Android ARM64
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.5'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - name: Build debug APK
+        if: github.event_name == 'pull_request'
+        run: flutter build apk --debug --target-platform android-arm64
+
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: android-release-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.5'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build signed Android ARM64 release APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Missing repository secret: $name"
+              exit 1
+            fi
+          done
+          umask 077
+          trap 'rm -f android/app/release-keystore.jks android/key.properties' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release-keystore.jks
+          printf 'storeFile=release-keystore.jks\n' > android/key.properties
+          unset ANDROID_KEYSTORE_BASE64
+          flutter build apk --release --target-platform android-arm64
+      - name: Verify signing and ABI
+        shell: bash
+        run: |
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          apksigner="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          "$apksigner" verify --verbose "$apk"
+          abis="$(unzip -Z1 "$apk" | awk -F/ '$1 == "lib" && $3 ~ /\.so$/ { print $2 }' | sort -u)"
+          test "$abis" = arm64-v8a
+          cp "$apk" app-arm64-release.apk
+          sha256sum app-arm64-release.apk > app-arm64-release.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-arm64-release-apk
+          path: |
+            app-arm64-release.apk
+            app-arm64-release.apk.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          version="$(awk '/^version:/ { print $2 }' pubspec.yaml)"
+          tag="v${version%%+*}-${GITHUB_SHA::12}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" app-arm64-release.apk app-arm64-release.apk.sha256 --clobber
+          else
+            gh release create "$tag" app-arm64-release.apk app-arm64-release.apk.sha256 \
+              --target "$GITHUB_SHA" --title "사주 타로 ${version%%+*} (${GITHUB_SHA::7})" \
+              --notes "Android arm64-v8a 서명 APK와 SHA-256 체크섬."
+          fi

@@ -1,0 +1,1138 @@
+[
+  {
+    "id": "major-00",
+    "name_ko": "바보",
+    "name_en": "The Fool",
+    "arcana": "major",
+    "upright_keywords": [
+      "새로운 시작",
+      "자유",
+      "모험"
+    ],
+    "reversed_keywords": [
+      "경솔함",
+      "무계획",
+      "위험 회피"
+    ]
+  },
+  {
+    "id": "major-01",
+    "name_ko": "마법사",
+    "name_en": "The Magician",
+    "arcana": "major",
+    "upright_keywords": [
+      "실행력",
+      "재능",
+      "집중"
+    ],
+    "reversed_keywords": [
+      "기만",
+      "산만함",
+      "역량 미발휘"
+    ]
+  },
+  {
+    "id": "major-02",
+    "name_ko": "여사제",
+    "name_en": "The High Priestess",
+    "arcana": "major",
+    "upright_keywords": [
+      "직관",
+      "침묵",
+      "내면"
+    ],
+    "reversed_keywords": [
+      "혼란",
+      "비밀",
+      "직관 무시"
+    ]
+  },
+  {
+    "id": "major-03",
+    "name_ko": "여황제",
+    "name_en": "The Empress",
+    "arcana": "major",
+    "upright_keywords": [
+      "풍요",
+      "돌봄",
+      "창조"
+    ],
+    "reversed_keywords": [
+      "과잉 보호",
+      "소진",
+      "의존"
+    ]
+  },
+  {
+    "id": "major-04",
+    "name_ko": "황제",
+    "name_en": "The Emperor",
+    "arcana": "major",
+    "upright_keywords": [
+      "질서",
+      "책임",
+      "안정"
+    ],
+    "reversed_keywords": [
+      "독단",
+      "경직",
+      "통제"
+    ]
+  },
+  {
+    "id": "major-05",
+    "name_ko": "교황",
+    "name_en": "The Hierophant",
+    "arcana": "major",
+    "upright_keywords": [
+      "전통",
+      "가르침",
+      "소속"
+    ],
+    "reversed_keywords": [
+      "관습 탈피",
+      "불신",
+      "교조주의"
+    ]
+  },
+  {
+    "id": "major-06",
+    "name_ko": "연인",
+    "name_en": "The Lovers",
+    "arcana": "major",
+    "upright_keywords": [
+      "조화",
+      "관계",
+      "선택"
+    ],
+    "reversed_keywords": [
+      "불화",
+      "가치 충돌",
+      "우유부단"
+    ]
+  },
+  {
+    "id": "major-07",
+    "name_ko": "전차",
+    "name_en": "The Chariot",
+    "arcana": "major",
+    "upright_keywords": [
+      "의지",
+      "전진",
+      "자기 통제"
+    ],
+    "reversed_keywords": [
+      "방향 상실",
+      "과속",
+      "통제력 저하"
+    ]
+  },
+  {
+    "id": "major-08",
+    "name_ko": "힘",
+    "name_en": "Strength",
+    "arcana": "major",
+    "upright_keywords": [
+      "인내",
+      "용기",
+      "온화함"
+    ],
+    "reversed_keywords": [
+      "자기 의심",
+      "조급함",
+      "억압"
+    ]
+  },
+  {
+    "id": "major-09",
+    "name_ko": "은둔자",
+    "name_en": "The Hermit",
+    "arcana": "major",
+    "upright_keywords": [
+      "성찰",
+      "탐구",
+      "고요"
+    ],
+    "reversed_keywords": [
+      "고립",
+      "회피",
+      "위축"
+    ]
+  },
+  {
+    "id": "major-10",
+    "name_ko": "운명의 수레바퀴",
+    "name_en": "Wheel of Fortune",
+    "arcana": "major",
+    "upright_keywords": [
+      "전환",
+      "기회",
+      "순환"
+    ],
+    "reversed_keywords": [
+      "변화 저항",
+      "지연",
+      "불확실성"
+    ]
+  },
+  {
+    "id": "major-11",
+    "name_ko": "정의",
+    "name_en": "Justice",
+    "arcana": "major",
+    "upright_keywords": [
+      "공정",
+      "책임",
+      "균형"
+    ],
+    "reversed_keywords": [
+      "편향",
+      "불공정",
+      "책임 회피"
+    ]
+  },
+  {
+    "id": "major-12",
+    "name_ko": "매달린 사람",
+    "name_en": "The Hanged Man",
+    "arcana": "major",
+    "upright_keywords": [
+      "관점 전환",
+      "멈춤",
+      "수용"
+    ],
+    "reversed_keywords": [
+      "정체",
+      "미루기",
+      "집착"
+    ]
+  },
+  {
+    "id": "major-13",
+    "name_ko": "죽음",
+    "name_en": "Death",
+    "arcana": "major",
+    "upright_keywords": [
+      "종결",
+      "변화",
+      "새 출발"
+    ],
+    "reversed_keywords": [
+      "미련",
+      "변화 저항",
+      "정체"
+    ]
+  },
+  {
+    "id": "major-14",
+    "name_ko": "절제",
+    "name_en": "Temperance",
+    "arcana": "major",
+    "upright_keywords": [
+      "조율",
+      "균형",
+      "인내"
+    ],
+    "reversed_keywords": [
+      "과잉",
+      "불균형",
+      "마찰"
+    ]
+  },
+  {
+    "id": "major-15",
+    "name_ko": "악마",
+    "name_en": "The Devil",
+    "arcana": "major",
+    "upright_keywords": [
+      "집착",
+      "유혹",
+      "속박"
+    ],
+    "reversed_keywords": [
+      "해방",
+      "자각",
+      "습관 변화"
+    ]
+  },
+  {
+    "id": "major-16",
+    "name_ko": "탑",
+    "name_en": "The Tower",
+    "arcana": "major",
+    "upright_keywords": [
+      "급변",
+      "붕괴",
+      "각성"
+    ],
+    "reversed_keywords": [
+      "변화 지연",
+      "충격 회피",
+      "내적 동요"
+    ]
+  },
+  {
+    "id": "major-17",
+    "name_ko": "별",
+    "name_en": "The Star",
+    "arcana": "major",
+    "upright_keywords": [
+      "희망",
+      "회복",
+      "영감"
+    ],
+    "reversed_keywords": [
+      "낙담",
+      "방향 상실",
+      "불신"
+    ]
+  },
+  {
+    "id": "major-18",
+    "name_ko": "달",
+    "name_en": "The Moon",
+    "arcana": "major",
+    "upright_keywords": [
+      "불확실성",
+      "꿈",
+      "직관"
+    ],
+    "reversed_keywords": [
+      "두려움 완화",
+      "진실 발견",
+      "자기기만"
+    ]
+  },
+  {
+    "id": "major-19",
+    "name_ko": "태양",
+    "name_en": "The Sun",
+    "arcana": "major",
+    "upright_keywords": [
+      "기쁨",
+      "명료함",
+      "활력"
+    ],
+    "reversed_keywords": [
+      "지연된 기쁨",
+      "과신",
+      "기력 저하"
+    ]
+  },
+  {
+    "id": "major-20",
+    "name_ko": "심판",
+    "name_en": "Judgement",
+    "arcana": "major",
+    "upright_keywords": [
+      "각성",
+      "재평가",
+      "부름"
+    ],
+    "reversed_keywords": [
+      "자기 비난",
+      "망설임",
+      "회고 회피"
+    ]
+  },
+  {
+    "id": "major-21",
+    "name_ko": "세계",
+    "name_en": "The World",
+    "arcana": "major",
+    "upright_keywords": [
+      "완성",
+      "통합",
+      "성취"
+    ],
+    "reversed_keywords": [
+      "미완성",
+      "지연",
+      "마무리 필요"
+    ]
+  },
+  {
+    "id": "wands-ace",
+    "name_ko": "완드 에이스",
+    "name_en": "Ace of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "영감",
+      "시동"
+    ],
+    "reversed_keywords": [
+      "동기 저하",
+      "지연"
+    ]
+  },
+  {
+    "id": "wands-two",
+    "name_ko": "완드 2",
+    "name_en": "Two of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "계획",
+      "가능성"
+    ],
+    "reversed_keywords": [
+      "망설임",
+      "안주"
+    ]
+  },
+  {
+    "id": "wands-three",
+    "name_ko": "완드 3",
+    "name_en": "Three of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "확장",
+      "전망"
+    ],
+    "reversed_keywords": [
+      "장애물",
+      "시야 축소"
+    ]
+  },
+  {
+    "id": "wands-four",
+    "name_ko": "완드 4",
+    "name_en": "Four of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "축하",
+      "안정"
+    ],
+    "reversed_keywords": [
+      "불화",
+      "불안정"
+    ]
+  },
+  {
+    "id": "wands-five",
+    "name_ko": "완드 5",
+    "name_en": "Five of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "경쟁",
+      "의견 대립"
+    ],
+    "reversed_keywords": [
+      "갈등 회피",
+      "타협"
+    ]
+  },
+  {
+    "id": "wands-six",
+    "name_ko": "완드 6",
+    "name_en": "Six of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "승리",
+      "인정"
+    ],
+    "reversed_keywords": [
+      "인정 부족",
+      "자만"
+    ]
+  },
+  {
+    "id": "wands-seven",
+    "name_ko": "완드 7",
+    "name_en": "Seven of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "방어",
+      "신념"
+    ],
+    "reversed_keywords": [
+      "압박",
+      "포기"
+    ]
+  },
+  {
+    "id": "wands-eight",
+    "name_ko": "완드 8",
+    "name_en": "Eight of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "속도",
+      "소식"
+    ],
+    "reversed_keywords": [
+      "지연",
+      "성급함"
+    ]
+  },
+  {
+    "id": "wands-nine",
+    "name_ko": "완드 9",
+    "name_en": "Nine of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "끈기",
+      "경계"
+    ],
+    "reversed_keywords": [
+      "소진",
+      "방어 과잉"
+    ]
+  },
+  {
+    "id": "wands-ten",
+    "name_ko": "완드 10",
+    "name_en": "Ten of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "과중한 책임",
+      "인내"
+    ],
+    "reversed_keywords": [
+      "짐 내려놓기",
+      "부담 회피"
+    ]
+  },
+  {
+    "id": "wands-page",
+    "name_ko": "완드 시종",
+    "name_en": "Page of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "호기심",
+      "탐색"
+    ],
+    "reversed_keywords": [
+      "산만함",
+      "미숙함"
+    ]
+  },
+  {
+    "id": "wands-knight",
+    "name_ko": "완드 기사",
+    "name_en": "Knight of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "열정",
+      "행동"
+    ],
+    "reversed_keywords": [
+      "충동",
+      "조급함"
+    ]
+  },
+  {
+    "id": "wands-queen",
+    "name_ko": "완드 여왕",
+    "name_en": "Queen of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "자신감",
+      "독립"
+    ],
+    "reversed_keywords": [
+      "질투",
+      "자기 의심"
+    ]
+  },
+  {
+    "id": "wands-king",
+    "name_ko": "완드 왕",
+    "name_en": "King of Wands",
+    "arcana": "minor",
+    "upright_keywords": [
+      "비전",
+      "리더십"
+    ],
+    "reversed_keywords": [
+      "독선",
+      "과욕"
+    ]
+  },
+  {
+    "id": "cups-ace",
+    "name_ko": "컵 에이스",
+    "name_en": "Ace of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "감정의 시작",
+      "친밀감"
+    ],
+    "reversed_keywords": [
+      "감정 억제",
+      "공허"
+    ]
+  },
+  {
+    "id": "cups-two",
+    "name_ko": "컵 2",
+    "name_en": "Two of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "교감",
+      "협력"
+    ],
+    "reversed_keywords": [
+      "긴장",
+      "불균형"
+    ]
+  },
+  {
+    "id": "cups-three",
+    "name_ko": "컵 3",
+    "name_en": "Three of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "우정",
+      "축하"
+    ],
+    "reversed_keywords": [
+      "소외",
+      "과잉"
+    ]
+  },
+  {
+    "id": "cups-four",
+    "name_ko": "컵 4",
+    "name_en": "Four of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "무관심",
+      "숙고"
+    ],
+    "reversed_keywords": [
+      "새 관심",
+      "권태 탈피"
+    ]
+  },
+  {
+    "id": "cups-five",
+    "name_ko": "컵 5",
+    "name_en": "Five of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "상실",
+      "후회"
+    ],
+    "reversed_keywords": [
+      "수용",
+      "회복"
+    ]
+  },
+  {
+    "id": "cups-six",
+    "name_ko": "컵 6",
+    "name_en": "Six of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "추억",
+      "순수"
+    ],
+    "reversed_keywords": [
+      "과거 집착",
+      "독립"
+    ]
+  },
+  {
+    "id": "cups-seven",
+    "name_ko": "컵 7",
+    "name_en": "Seven of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "선택지",
+      "환상"
+    ],
+    "reversed_keywords": [
+      "현실 직시",
+      "선택"
+    ]
+  },
+  {
+    "id": "cups-eight",
+    "name_ko": "컵 8",
+    "name_en": "Eight of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "떠남",
+      "의미 탐색"
+    ],
+    "reversed_keywords": [
+      "미련",
+      "회피"
+    ]
+  },
+  {
+    "id": "cups-nine",
+    "name_ko": "컵 9",
+    "name_en": "Nine of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "만족",
+      "소원"
+    ],
+    "reversed_keywords": [
+      "불만족",
+      "과소비"
+    ]
+  },
+  {
+    "id": "cups-ten",
+    "name_ko": "컵 10",
+    "name_en": "Ten of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "화합",
+      "소속감"
+    ],
+    "reversed_keywords": [
+      "기대 충돌",
+      "거리감"
+    ]
+  },
+  {
+    "id": "cups-page",
+    "name_ko": "컵 시종",
+    "name_en": "Page of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "감수성",
+      "상상"
+    ],
+    "reversed_keywords": [
+      "감정 기복",
+      "미숙"
+    ]
+  },
+  {
+    "id": "cups-knight",
+    "name_ko": "컵 기사",
+    "name_en": "Knight of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "낭만",
+      "제안"
+    ],
+    "reversed_keywords": [
+      "변덕",
+      "이상화"
+    ]
+  },
+  {
+    "id": "cups-queen",
+    "name_ko": "컵 여왕",
+    "name_en": "Queen of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "공감",
+      "직관"
+    ],
+    "reversed_keywords": [
+      "과몰입",
+      "감정 소진"
+    ]
+  },
+  {
+    "id": "cups-king",
+    "name_ko": "컵 왕",
+    "name_en": "King of Cups",
+    "arcana": "minor",
+    "upright_keywords": [
+      "감정 조절",
+      "관용"
+    ],
+    "reversed_keywords": [
+      "냉담",
+      "감정 조작"
+    ]
+  },
+  {
+    "id": "swords-ace",
+    "name_ko": "소드 에이스",
+    "name_en": "Ace of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "명료함",
+      "진실"
+    ],
+    "reversed_keywords": [
+      "혼란",
+      "오해"
+    ]
+  },
+  {
+    "id": "swords-two",
+    "name_ko": "소드 2",
+    "name_en": "Two of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "교착",
+      "선택 보류"
+    ],
+    "reversed_keywords": [
+      "결단",
+      "정보 과부하"
+    ]
+  },
+  {
+    "id": "swords-three",
+    "name_ko": "소드 3",
+    "name_en": "Three of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "상처",
+      "슬픔"
+    ],
+    "reversed_keywords": [
+      "치유",
+      "용서"
+    ]
+  },
+  {
+    "id": "swords-four",
+    "name_ko": "소드 4",
+    "name_en": "Four of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "휴식",
+      "회복"
+    ],
+    "reversed_keywords": [
+      "과로",
+      "복귀"
+    ]
+  },
+  {
+    "id": "swords-five",
+    "name_ko": "소드 5",
+    "name_en": "Five of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "갈등",
+      "긴장"
+    ],
+    "reversed_keywords": [
+      "화해",
+      "미해결 갈등"
+    ]
+  },
+  {
+    "id": "swords-six",
+    "name_ko": "소드 6",
+    "name_en": "Six of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "이동",
+      "전환"
+    ],
+    "reversed_keywords": [
+      "미련",
+      "이행 지연"
+    ]
+  },
+  {
+    "id": "swords-seven",
+    "name_ko": "소드 7",
+    "name_en": "Seven of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "전략",
+      "은밀함"
+    ],
+    "reversed_keywords": [
+      "고백",
+      "자기기만"
+    ]
+  },
+  {
+    "id": "swords-eight",
+    "name_ko": "소드 8",
+    "name_en": "Eight of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "속박",
+      "자기 제한"
+    ],
+    "reversed_keywords": [
+      "해방",
+      "관점 변화"
+    ]
+  },
+  {
+    "id": "swords-nine",
+    "name_ko": "소드 9",
+    "name_en": "Nine of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "불안",
+      "걱정"
+    ],
+    "reversed_keywords": [
+      "도움 요청",
+      "불안 완화"
+    ]
+  },
+  {
+    "id": "swords-ten",
+    "name_ko": "소드 10",
+    "name_en": "Ten of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "종결",
+      "한계"
+    ],
+    "reversed_keywords": [
+      "재기",
+      "종결 저항"
+    ]
+  },
+  {
+    "id": "swords-page",
+    "name_ko": "소드 시종",
+    "name_en": "Page of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "관찰",
+      "호기심"
+    ],
+    "reversed_keywords": [
+      "소문",
+      "성급한 판단"
+    ]
+  },
+  {
+    "id": "swords-knight",
+    "name_ko": "소드 기사",
+    "name_en": "Knight of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "결단",
+      "추진"
+    ],
+    "reversed_keywords": [
+      "무모함",
+      "공격성"
+    ]
+  },
+  {
+    "id": "swords-queen",
+    "name_ko": "소드 여왕",
+    "name_en": "Queen of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "분별력",
+      "경계"
+    ],
+    "reversed_keywords": [
+      "냉소",
+      "엄격함"
+    ]
+  },
+  {
+    "id": "swords-king",
+    "name_ko": "소드 왕",
+    "name_en": "King of Swords",
+    "arcana": "minor",
+    "upright_keywords": [
+      "논리",
+      "권위"
+    ],
+    "reversed_keywords": [
+      "권위 남용",
+      "편향"
+    ]
+  },
+  {
+    "id": "pentacles-ace",
+    "name_ko": "펜타클 에이스",
+    "name_en": "Ace of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "실질적 기회",
+      "기반"
+    ],
+    "reversed_keywords": [
+      "기회 지연",
+      "계획 부족"
+    ]
+  },
+  {
+    "id": "pentacles-two",
+    "name_ko": "펜타클 2",
+    "name_en": "Two of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "조율",
+      "유연성"
+    ],
+    "reversed_keywords": [
+      "과부하",
+      "우선순위 혼란"
+    ]
+  },
+  {
+    "id": "pentacles-three",
+    "name_ko": "펜타클 3",
+    "name_en": "Three of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "협업",
+      "숙련"
+    ],
+    "reversed_keywords": [
+      "협업 부족",
+      "품질 저하"
+    ]
+  },
+  {
+    "id": "pentacles-four",
+    "name_ko": "펜타클 4",
+    "name_en": "Four of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "보존",
+      "안전"
+    ],
+    "reversed_keywords": [
+      "집착",
+      "놓아주기"
+    ]
+  },
+  {
+    "id": "pentacles-five",
+    "name_ko": "펜타클 5",
+    "name_en": "Five of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "결핍",
+      "소외"
+    ],
+    "reversed_keywords": [
+      "지원",
+      "회복"
+    ]
+  },
+  {
+    "id": "pentacles-six",
+    "name_ko": "펜타클 6",
+    "name_en": "Six of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "나눔",
+      "상호성"
+    ],
+    "reversed_keywords": [
+      "불균형",
+      "조건부 도움"
+    ]
+  },
+  {
+    "id": "pentacles-seven",
+    "name_ko": "펜타클 7",
+    "name_en": "Seven of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "인내",
+      "투자 평가"
+    ],
+    "reversed_keywords": [
+      "조급함",
+      "수익 저조"
+    ]
+  },
+  {
+    "id": "pentacles-eight",
+    "name_ko": "펜타클 8",
+    "name_en": "Eight of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "연습",
+      "장인정신"
+    ],
+    "reversed_keywords": [
+      "반복 피로",
+      "완벽주의"
+    ]
+  },
+  {
+    "id": "pentacles-nine",
+    "name_ko": "펜타클 9",
+    "name_en": "Nine of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "자립",
+      "여유"
+    ],
+    "reversed_keywords": [
+      "과로",
+      "의존"
+    ]
+  },
+  {
+    "id": "pentacles-ten",
+    "name_ko": "펜타클 10",
+    "name_en": "Ten of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "유산",
+      "장기 안정"
+    ],
+    "reversed_keywords": [
+      "가족 갈등",
+      "불안정"
+    ]
+  },
+  {
+    "id": "pentacles-page",
+    "name_ko": "펜타클 시종",
+    "name_en": "Page of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "학습",
+      "계획"
+    ],
+    "reversed_keywords": [
+      "미루기",
+      "준비 부족"
+    ]
+  },
+  {
+    "id": "pentacles-knight",
+    "name_ko": "펜타클 기사",
+    "name_en": "Knight of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "성실",
+      "꾸준함"
+    ],
+    "reversed_keywords": [
+      "정체",
+      "완고함"
+    ]
+  },
+  {
+    "id": "pentacles-queen",
+    "name_ko": "펜타클 여왕",
+    "name_en": "Queen of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "돌봄",
+      "실용성"
+    ],
+    "reversed_keywords": [
+      "자기 돌봄 부족",
+      "불균형"
+    ]
+  },
+  {
+    "id": "pentacles-king",
+    "name_ko": "펜타클 왕",
+    "name_en": "King of Pentacles",
+    "arcana": "minor",
+    "upright_keywords": [
+      "안정",
+      "관리"
+    ],
+    "reversed_keywords": [
+      "물질 집착",
+      "경직"
+    ]
+  }
+]
