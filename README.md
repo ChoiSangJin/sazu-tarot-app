@@ -66,3 +66,10 @@ Pretendard 1.3.9 TTF 네 파일을 `assets/fonts/`에 포함했습니다. `pubsp
 flutter pub get
 dart run flutter_launcher_icons
 ```
+
+
+## 타로 카드 그림
+
+카드를 뒤집거나 풀이를 열면 공개 이미지 서버에서 720px 라이더–웨이트–스미스 카드 그림을 불러옵니다. 이미지를 불러오지 못해도 카드 이름과 방향, 풀이를 계속 볼 수 있습니다. 이미지 요청에는 Gemini API 키나 질문을 보내지 않습니다.
+
+그림 Pamela Colman Smith, Rider & Company(1909). 스캔 복원 Steve P. 이미지 출처 [mixvlad/TarotCards](https://github.com/mixvlad/TarotCards/blob/840b84d012c6b74dc1634fa2d00d1b21f5b28093/SOURCES.md).

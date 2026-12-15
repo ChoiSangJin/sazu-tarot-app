@@ -14,7 +14,7 @@ enum Spread {
 
 class TarotCard {
   const TarotCard(this.id, this.name, this.englishName, this.arcana,
-      this.upright, this.reversed);
+      this.upright, this.reversed, this.imageFile);
 
   factory TarotCard.fromJson(Map<String, dynamic> json) => TarotCard(
         json['id'] as String,
@@ -23,6 +23,7 @@ class TarotCard {
         json['arcana'] as String,
         List<String>.from(json['upright_keywords'] as List),
         List<String>.from(json['reversed_keywords'] as List),
+        json['image_file'] as String,
       );
 
   final String id;
@@ -31,6 +32,13 @@ class TarotCard {
   final String arcana;
   final List<String> upright;
   final List<String> reversed;
+  final String imageFile;
+
+  Uri get imageUri => Uri.https(
+        'raw.githubusercontent.com',
+        '/mixvlad/TarotCards/840b84d012c6b74dc1634fa2d00d1b21f5b28093/'
+            'tarot/rider-waite/720px/$imageFile',
+      );
 }
 
 class DrawnCard {

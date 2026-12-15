@@ -1,28 +1,37 @@
 import 'package:flutter/material.dart';
 
-const background = Color(0xFF0F111A);
-const surface = Color(0xFF1A1D2E);
-const gold = Color(0xFFD4AF37);
-const purple = Color(0xFF7C5CFC);
-const foreground = Color(0xFFF4F4F6);
-const muted = Color(0xFF9CA3AF);
-const border = Color(0xFF2A2E42);
+const background = Color(0xFFFAF7F1);
+const surface = Color(0xFFFFFCF7);
+const gold = Color(0xFF795315);
+const purple = Color(0xFF644997);
+const foreground = Color(0xFF241A31);
+const muted = Color(0xFF66596E);
+const lavender = Color(0xFFEBE1F5);
+const border = Color(0xFFDDD2E5);
 
 ThemeData appTheme() {
   final theme = ThemeData(
     useMaterial3: true,
-    brightness: Brightness.dark,
+    brightness: Brightness.light,
     fontFamily: 'Pretendard',
-    colorScheme: const ColorScheme.dark(
-      primary: gold, onPrimary: background, secondary: purple,
+    colorScheme: const ColorScheme.light(
+      primary: purple, onPrimary: Colors.white, secondary: gold,
       surface: surface, onSurface: foreground, onSurfaceVariant: muted,
       outline: border, outlineVariant: border,
-      secondaryContainer: Color(0xFF2B2350), onSecondaryContainer: foreground,
+      secondaryContainer: lavender, onSecondaryContainer: foreground,
     ),
     scaffoldBackgroundColor: background,
     appBarTheme: const AppBarTheme(backgroundColor: background),
-    cardTheme: const CardThemeData(color: surface, margin: EdgeInsets.zero),
-    navigationBarTheme: const NavigationBarThemeData(backgroundColor: surface),
+    cardTheme: const CardThemeData(
+      color: surface,
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: border),
+        borderRadius: BorderRadius.all(Radius.circular(20)),
+      ),
+    ),
+    navigationBarTheme: const NavigationBarThemeData(backgroundColor: surface, indicatorColor: lavender),
     dividerColor: border,
     inputDecorationTheme: InputDecorationTheme(
       filled: true,

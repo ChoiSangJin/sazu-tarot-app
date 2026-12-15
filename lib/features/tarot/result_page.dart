@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../app/theme.dart';
 import 'models.dart';
+import 'tarot_card_art.dart';
 
 class ResultPage extends StatelessWidget {
   const ResultPage({
@@ -24,32 +26,56 @@ class ResultPage extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('타로 풀이')),
-    body: ListView(
-      padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
-      children: [
-        Text(question, style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: 16),
-        _section(context, '핵심 요약', [
-          Text(reading.summary, style: Theme.of(context).textTheme.bodyLarge),
-          const SizedBox(height: 12),
-          Wrap(spacing: 8, runSpacing: 6, children: [
-            for (final keyword in reading.keywords)
-              Chip(label: Text(keyword), backgroundColor: const Color(0xFF2B2350)),
+  Widget build(BuildContext context) {
+    final deck = context.read<TarotDeck>();
+    final byName = {for (final card in deck.cards) card.name: card};
+    return Scaffold(
+      appBar: AppBar(title: const Text('타로 풀이')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
+        children: [
+          Text(question, style: Theme.of(context).textTheme.headlineSmall),
+          const SizedBox(height: 16),
+          _section(context, '핵심 요약', [
+            Text(reading.summary, style: Theme.of(context).textTheme.bodyLarge),
+            const SizedBox(height: 12),
+            Wrap(spacing: 8, runSpacing: 6, children: [
+              for (final keyword in reading.keywords)
+                Chip(label: Text(keyword), backgroundColor: lavender),
+            ]),
           ]),
-        ]),
-        for (final (i, card) in reading.cards.indexed) ...[
+          for (final (i, card) in reading.cards.indexed) ...[
+            const SizedBox(height: 12),
+            _section(context, '${spread.positions[i]} · ${card.cardName}', [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (byName[card.cardName] case final artwork?) ...[
+                    SizedBox(
+                      width: 68,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(6),
+                        child: AspectRatio(
+                          aspectRatio: 0.62,
+                          child: TarotCardArt(card: artwork, reversed: card.direction == '역방향'),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(card.direction, style: const TextStyle(color: muted)),
+                    const SizedBox(height: 6),
+                    Text(card.meaning),
+                  ])),
+                ],
+              ),
+            ]),
+          ],
           const SizedBox(height: 12),
-          _section(context, '${spread.positions[i]} · ${card.cardName}', [
-            Text(card.direction, style: const TextStyle(color: muted)),
-            const SizedBox(height: 6),
-            Text(card.meaning),
-          ]),
+          _section(context, '오늘의 행동', [Text(reading.advice)]),
         ],
-        const SizedBox(height: 12),
-        _section(context, '오늘의 행동', [Text(reading.advice)]),
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }

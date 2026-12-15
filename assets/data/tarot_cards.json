@@ -13,7 +13,8 @@
       "경솔함",
       "무계획",
       "위험 회피"
-    ]
+    ],
+    "image_file": "00_Fool.jpg"
   },
   {
     "id": "major-01",
@@ -29,7 +30,8 @@
       "기만",
       "산만함",
       "역량 미발휘"
-    ]
+    ],
+    "image_file": "01_Magician.jpg"
   },
   {
     "id": "major-02",
@@ -45,7 +47,8 @@
       "혼란",
       "비밀",
       "직관 무시"
-    ]
+    ],
+    "image_file": "02_High_Priestess.jpg"
   },
   {
     "id": "major-03",
@@ -61,7 +64,8 @@
       "과잉 보호",
       "소진",
       "의존"
-    ]
+    ],
+    "image_file": "03_Empress.jpg"
   },
   {
     "id": "major-04",
@@ -77,7 +81,8 @@
       "독단",
       "경직",
       "통제"
-    ]
+    ],
+    "image_file": "04_Emperor.jpg"
   },
   {
     "id": "major-05",
@@ -93,7 +98,8 @@
       "관습 탈피",
       "불신",
       "교조주의"
-    ]
+    ],
+    "image_file": "05_Hierophant.jpg"
   },
   {
     "id": "major-06",
@@ -109,7 +115,8 @@
       "불화",
       "가치 충돌",
       "우유부단"
-    ]
+    ],
+    "image_file": "06_Lovers.jpg"
   },
   {
     "id": "major-07",
@@ -125,7 +132,8 @@
       "방향 상실",
       "과속",
       "통제력 저하"
-    ]
+    ],
+    "image_file": "07_Chariot.jpg"
   },
   {
     "id": "major-08",
@@ -141,7 +149,8 @@
       "자기 의심",
       "조급함",
       "억압"
-    ]
+    ],
+    "image_file": "08_Strength.jpg"
   },
   {
     "id": "major-09",
@@ -157,7 +166,8 @@
       "고립",
       "회피",
       "위축"
-    ]
+    ],
+    "image_file": "09_Hermit.jpg"
   },
   {
     "id": "major-10",
@@ -173,7 +183,8 @@
       "변화 저항",
       "지연",
       "불확실성"
-    ]
+    ],
+    "image_file": "10_Wheel_of_Fortune.jpg"
   },
   {
     "id": "major-11",
@@ -189,7 +200,8 @@
       "편향",
       "불공정",
       "책임 회피"
-    ]
+    ],
+    "image_file": "11_Justice.jpg"
   },
   {
     "id": "major-12",
@@ -205,7 +217,8 @@
       "정체",
       "미루기",
       "집착"
-    ]
+    ],
+    "image_file": "12_Hanged_Man.jpg"
   },
   {
     "id": "major-13",
@@ -221,7 +234,8 @@
       "미련",
       "변화 저항",
       "정체"
-    ]
+    ],
+    "image_file": "13_Death.jpg"
   },
   {
     "id": "major-14",
@@ -237,7 +251,8 @@
       "과잉",
       "불균형",
       "마찰"
-    ]
+    ],
+    "image_file": "14_Temperance.jpg"
   },
   {
     "id": "major-15",
@@ -253,7 +268,8 @@
       "해방",
       "자각",
       "습관 변화"
-    ]
+    ],
+    "image_file": "15_Devil.jpg"
   },
   {
     "id": "major-16",
@@ -269,7 +285,8 @@
       "변화 지연",
       "충격 회피",
       "내적 동요"
-    ]
+    ],
+    "image_file": "16_Tower.jpg"
   },
   {
     "id": "major-17",
@@ -285,7 +302,8 @@
       "낙담",
       "방향 상실",
       "불신"
-    ]
+    ],
+    "image_file": "17_Star.jpg"
   },
   {
     "id": "major-18",
@@ -301,7 +319,8 @@
       "두려움 완화",
       "진실 발견",
       "자기기만"
-    ]
+    ],
+    "image_file": "18_Moon.jpg"
   },
   {
     "id": "major-19",
@@ -317,7 +336,8 @@
       "지연된 기쁨",
       "과신",
       "기력 저하"
-    ]
+    ],
+    "image_file": "19_Sun.jpg"
   },
   {
     "id": "major-20",
@@ -333,7 +353,8 @@
       "자기 비난",
       "망설임",
       "회고 회피"
-    ]
+    ],
+    "image_file": "20_Judgement.jpg"
   },
   {
     "id": "major-21",
@@ -349,7 +370,8 @@
       "미완성",
       "지연",
       "마무리 필요"
-    ]
+    ],
+    "image_file": "21_World.jpg"
   },
   {
     "id": "wands-ace",
@@ -363,7 +385,8 @@
     "reversed_keywords": [
       "동기 저하",
       "지연"
-    ]
+    ],
+    "image_file": "Wands01.jpg"
   },
   {
     "id": "wands-two",
@@ -377,7 +400,8 @@
     "reversed_keywords": [
       "망설임",
       "안주"
-    ]
+    ],
+    "image_file": "Wands02.jpg"
   },
   {
     "id": "wands-three",
@@ -391,7 +415,8 @@
     "reversed_keywords": [
       "장애물",
       "시야 축소"
-    ]
+    ],
+    "image_file": "Wands03.jpg"
   },
   {
     "id": "wands-four",
@@ -405,7 +430,8 @@
     "reversed_keywords": [
       "불화",
       "불안정"
-    ]
+    ],
+    "image_file": "Wands04.jpg"
   },
   {
     "id": "wands-five",
@@ -419,7 +445,8 @@
     "reversed_keywords": [
       "갈등 회피",
       "타협"
-    ]
+    ],
+    "image_file": "Wands05.jpg"
   },
   {
     "id": "wands-six",
@@ -433,7 +460,8 @@
     "reversed_keywords": [
       "인정 부족",
       "자만"
-    ]
+    ],
+    "image_file": "Wands06.jpg"
   },
   {
     "id": "wands-seven",
@@ -447,7 +475,8 @@
     "reversed_keywords": [
       "압박",
       "포기"
-    ]
+    ],
+    "image_file": "Wands07.jpg"
   },
   {
     "id": "wands-eight",
@@ -461,7 +490,8 @@
     "reversed_keywords": [
       "지연",
       "성급함"
-    ]
+    ],
+    "image_file": "Wands08.jpg"
   },
   {
     "id": "wands-nine",
@@ -475,7 +505,8 @@
     "reversed_keywords": [
       "소진",
       "방어 과잉"
-    ]
+    ],
+    "image_file": "Wands09.jpg"
   },
   {
     "id": "wands-ten",
@@ -489,7 +520,8 @@
     "reversed_keywords": [
       "짐 내려놓기",
       "부담 회피"
-    ]
+    ],
+    "image_file": "Wands10.jpg"
   },
   {
     "id": "wands-page",
@@ -503,7 +535,8 @@
     "reversed_keywords": [
       "산만함",
       "미숙함"
-    ]
+    ],
+    "image_file": "Wands11.jpg"
   },
   {
     "id": "wands-knight",
@@ -517,7 +550,8 @@
     "reversed_keywords": [
       "충동",
       "조급함"
-    ]
+    ],
+    "image_file": "Wands12.jpg"
   },
   {
     "id": "wands-queen",
@@ -531,7 +565,8 @@
     "reversed_keywords": [
       "질투",
       "자기 의심"
-    ]
+    ],
+    "image_file": "Wands13.jpg"
   },
   {
     "id": "wands-king",
@@ -545,7 +580,8 @@
     "reversed_keywords": [
       "독선",
       "과욕"
-    ]
+    ],
+    "image_file": "Wands14.jpg"
   },
   {
     "id": "cups-ace",
@@ -559,7 +595,8 @@
     "reversed_keywords": [
       "감정 억제",
       "공허"
-    ]
+    ],
+    "image_file": "Cups01.jpg"
   },
   {
     "id": "cups-two",
@@ -573,7 +610,8 @@
     "reversed_keywords": [
       "긴장",
       "불균형"
-    ]
+    ],
+    "image_file": "Cups02.jpg"
   },
   {
     "id": "cups-three",
@@ -587,7 +625,8 @@
     "reversed_keywords": [
       "소외",
       "과잉"
-    ]
+    ],
+    "image_file": "Cups03.jpg"
   },
   {
     "id": "cups-four",
@@ -601,7 +640,8 @@
     "reversed_keywords": [
       "새 관심",
       "권태 탈피"
-    ]
+    ],
+    "image_file": "Cups04.jpg"
   },
   {
     "id": "cups-five",
@@ -615,7 +655,8 @@
     "reversed_keywords": [
       "수용",
       "회복"
-    ]
+    ],
+    "image_file": "Cups05.jpg"
   },
   {
     "id": "cups-six",
@@ -629,7 +670,8 @@
     "reversed_keywords": [
       "과거 집착",
       "독립"
-    ]
+    ],
+    "image_file": "Cups06.jpg"
   },
   {
     "id": "cups-seven",
@@ -643,7 +685,8 @@
     "reversed_keywords": [
       "현실 직시",
       "선택"
-    ]
+    ],
+    "image_file": "Cups07.jpg"
   },
   {
     "id": "cups-eight",
@@ -657,7 +700,8 @@
     "reversed_keywords": [
       "미련",
       "회피"
-    ]
+    ],
+    "image_file": "Cups08.jpg"
   },
   {
     "id": "cups-nine",
@@ -671,7 +715,8 @@
     "reversed_keywords": [
       "불만족",
       "과소비"
-    ]
+    ],
+    "image_file": "Cups09.jpg"
   },
   {
     "id": "cups-ten",
@@ -685,7 +730,8 @@
     "reversed_keywords": [
       "기대 충돌",
       "거리감"
-    ]
+    ],
+    "image_file": "Cups10.jpg"
   },
   {
     "id": "cups-page",
@@ -699,7 +745,8 @@
     "reversed_keywords": [
       "감정 기복",
       "미숙"
-    ]
+    ],
+    "image_file": "Cups11.jpg"
   },
   {
     "id": "cups-knight",
@@ -713,7 +760,8 @@
     "reversed_keywords": [
       "변덕",
       "이상화"
-    ]
+    ],
+    "image_file": "Cups12.jpg"
   },
   {
     "id": "cups-queen",
@@ -727,7 +775,8 @@
     "reversed_keywords": [
       "과몰입",
       "감정 소진"
-    ]
+    ],
+    "image_file": "Cups13.jpg"
   },
   {
     "id": "cups-king",
@@ -741,7 +790,8 @@
     "reversed_keywords": [
       "냉담",
       "감정 조작"
-    ]
+    ],
+    "image_file": "Cups14.jpg"
   },
   {
     "id": "swords-ace",
@@ -755,7 +805,8 @@
     "reversed_keywords": [
       "혼란",
       "오해"
-    ]
+    ],
+    "image_file": "Swords01.jpg"
   },
   {
     "id": "swords-two",
@@ -769,7 +820,8 @@
     "reversed_keywords": [
       "결단",
       "정보 과부하"
-    ]
+    ],
+    "image_file": "Swords02.jpg"
   },
   {
     "id": "swords-three",
@@ -783,7 +835,8 @@
     "reversed_keywords": [
       "치유",
       "용서"
-    ]
+    ],
+    "image_file": "Swords03.jpg"
   },
   {
     "id": "swords-four",
@@ -797,7 +850,8 @@
     "reversed_keywords": [
       "과로",
       "복귀"
-    ]
+    ],
+    "image_file": "Swords04.jpg"
   },
   {
     "id": "swords-five",
@@ -811,7 +865,8 @@
     "reversed_keywords": [
       "화해",
       "미해결 갈등"
-    ]
+    ],
+    "image_file": "Swords05.jpg"
   },
   {
     "id": "swords-six",
@@ -825,7 +880,8 @@
     "reversed_keywords": [
       "미련",
       "이행 지연"
-    ]
+    ],
+    "image_file": "Swords06.jpg"
   },
   {
     "id": "swords-seven",
@@ -839,7 +895,8 @@
     "reversed_keywords": [
       "고백",
       "자기기만"
-    ]
+    ],
+    "image_file": "Swords07.jpg"
   },
   {
     "id": "swords-eight",
@@ -853,7 +910,8 @@
     "reversed_keywords": [
       "해방",
       "관점 변화"
-    ]
+    ],
+    "image_file": "Swords08.jpg"
   },
   {
     "id": "swords-nine",
@@ -867,7 +925,8 @@
     "reversed_keywords": [
       "도움 요청",
       "불안 완화"
-    ]
+    ],
+    "image_file": "Swords09.jpg"
   },
   {
     "id": "swords-ten",
@@ -881,7 +940,8 @@
     "reversed_keywords": [
       "재기",
       "종결 저항"
-    ]
+    ],
+    "image_file": "Swords10.jpg"
   },
   {
     "id": "swords-page",
@@ -895,7 +955,8 @@
     "reversed_keywords": [
       "소문",
       "성급한 판단"
-    ]
+    ],
+    "image_file": "Swords11.jpg"
   },
   {
     "id": "swords-knight",
@@ -909,7 +970,8 @@
     "reversed_keywords": [
       "무모함",
       "공격성"
-    ]
+    ],
+    "image_file": "Swords12.jpg"
   },
   {
     "id": "swords-queen",
@@ -923,7 +985,8 @@
     "reversed_keywords": [
       "냉소",
       "엄격함"
-    ]
+    ],
+    "image_file": "Swords13.jpg"
   },
   {
     "id": "swords-king",
@@ -937,7 +1000,8 @@
     "reversed_keywords": [
       "권위 남용",
       "편향"
-    ]
+    ],
+    "image_file": "Swords14.jpg"
   },
   {
     "id": "pentacles-ace",
@@ -951,7 +1015,8 @@
     "reversed_keywords": [
       "기회 지연",
       "계획 부족"
-    ]
+    ],
+    "image_file": "Pents01.jpg"
   },
   {
     "id": "pentacles-two",
@@ -965,7 +1030,8 @@
     "reversed_keywords": [
       "과부하",
       "우선순위 혼란"
-    ]
+    ],
+    "image_file": "Pents02.jpg"
   },
   {
     "id": "pentacles-three",
@@ -979,7 +1045,8 @@
     "reversed_keywords": [
       "협업 부족",
       "품질 저하"
-    ]
+    ],
+    "image_file": "Pents03.jpg"
   },
   {
     "id": "pentacles-four",
@@ -993,7 +1060,8 @@
     "reversed_keywords": [
       "집착",
       "놓아주기"
-    ]
+    ],
+    "image_file": "Pents04.jpg"
   },
   {
     "id": "pentacles-five",
@@ -1007,7 +1075,8 @@
     "reversed_keywords": [
       "지원",
       "회복"
-    ]
+    ],
+    "image_file": "Pents05.jpg"
   },
   {
     "id": "pentacles-six",
@@ -1021,7 +1090,8 @@
     "reversed_keywords": [
       "불균형",
       "조건부 도움"
-    ]
+    ],
+    "image_file": "Pents06.jpg"
   },
   {
     "id": "pentacles-seven",
@@ -1035,7 +1105,8 @@
     "reversed_keywords": [
       "조급함",
       "수익 저조"
-    ]
+    ],
+    "image_file": "Pents07.jpg"
   },
   {
     "id": "pentacles-eight",
@@ -1049,7 +1120,8 @@
     "reversed_keywords": [
       "반복 피로",
       "완벽주의"
-    ]
+    ],
+    "image_file": "Pents08.jpg"
   },
   {
     "id": "pentacles-nine",
@@ -1063,7 +1135,8 @@
     "reversed_keywords": [
       "과로",
       "의존"
-    ]
+    ],
+    "image_file": "Pents09.jpg"
   },
   {
     "id": "pentacles-ten",
@@ -1077,7 +1150,8 @@
     "reversed_keywords": [
       "가족 갈등",
       "불안정"
-    ]
+    ],
+    "image_file": "Pents10.jpg"
   },
   {
     "id": "pentacles-page",
@@ -1091,7 +1165,8 @@
     "reversed_keywords": [
       "미루기",
       "준비 부족"
-    ]
+    ],
+    "image_file": "Pents11.jpg"
   },
   {
     "id": "pentacles-knight",
@@ -1105,7 +1180,8 @@
     "reversed_keywords": [
       "정체",
       "완고함"
-    ]
+    ],
+    "image_file": "Pents12.jpg"
   },
   {
     "id": "pentacles-queen",
@@ -1119,7 +1195,8 @@
     "reversed_keywords": [
       "자기 돌봄 부족",
       "불균형"
-    ]
+    ],
+    "image_file": "Pents13.jpg"
   },
   {
     "id": "pentacles-king",
@@ -1133,6 +1210,7 @@
     "reversed_keywords": [
       "물질 집착",
       "경직"
-    ]
+    ],
+    "image_file": "Pents14.jpg"
   }
 ]
