@@ -52,7 +52,7 @@ class GeminiService {
         final response = await client.get(
           Uri.https('generativelanguage.googleapis.com', '/v1beta/models', {
             'pageSize': '100',
-            if (pageToken != null) 'pageToken': pageToken,
+            'pageToken': ?pageToken,
           }),
           headers: {'x-goog-api-key': key.trim()},
         ).timeout(const Duration(seconds: 15));
