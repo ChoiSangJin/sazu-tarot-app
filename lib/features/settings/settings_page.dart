@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../tarot/gemini_service.dart';
 import 'gemini_model.dart';
@@ -15,7 +14,7 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
-  static final _apiKeyPage = Uri.https('aistudio.google.com', '/apikey');
+  static const _links = MethodChannel('sazu_tarot/links');
 
   late final TextEditingController _key;
   static const _custom = 'custom';
@@ -45,7 +44,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Future<void> _openApiKeyPage() async {
     try {
-      if (await launchUrl(_apiKeyPage, mode: LaunchMode.externalApplication)) {
+      if (await _links.invokeMethod<bool>('openGeminiApiKey') == true) {
         return;
       }
     } on PlatformException {
@@ -53,7 +52,7 @@ class _SettingsPageState extends State<SettingsPage> {
     }
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('브라우저에서 ${_apiKeyPage.host}${_apiKeyPage.path}를 열어 주세요.')),
+      const SnackBar(content: Text('브라우저에서 aistudio.google.com/apikey를 열어 주세요.')),
     );
   }
 
