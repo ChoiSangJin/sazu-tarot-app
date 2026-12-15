@@ -270,7 +270,7 @@ class TarotDrawCard extends StatelessWidget {
 }
 
 class _CardEmblem extends StatelessWidget {
-  const _CardEmblem({super.key, required this.size});
+  const _CardEmblem({required this.size});
   final double size;
 
   @override
