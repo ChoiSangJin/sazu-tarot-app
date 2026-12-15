@@ -186,7 +186,7 @@ class _DrawPageState extends State<_DrawPage> {
               for (final (index, drawn) in widget.cards.indexed)
                 SizedBox(
                   width: math.min(160.0, (constraints.maxWidth - 12) / 2),
-                  child: _DrawCard(
+                  child: TarotDrawCard(
                     drawn: drawn, revealed: _revealed.contains(index),
                     reveal: () => setState(() => _revealed.add(index)),
                   ),
@@ -209,8 +209,8 @@ class _DrawPageState extends State<_DrawPage> {
   );
 }
 
-class _DrawCard extends StatelessWidget {
-  const _DrawCard({required this.drawn, required this.revealed, required this.reveal});
+class TarotDrawCard extends StatelessWidget {
+  const TarotDrawCard({required this.drawn, required this.revealed, required this.reveal});
   final DrawnCard drawn;
   final bool revealed;
   final VoidCallback reveal;

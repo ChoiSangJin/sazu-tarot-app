@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/theme.dart';
+import 'features/daily/daily_tarot_page.dart';
 import 'features/history/history_page.dart';
 import 'features/history/history_store.dart';
 import 'features/settings/settings_page.dart';
@@ -86,10 +87,11 @@ class _HomeState extends State<_Home> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(const ['맞춤형 타로', '타로 기록', '설정'][_index])),
+    appBar: AppBar(title: Text(const ['오늘의 타로', '맞춤형 타로', '타로 기록', '설정'][_index])),
     body: SafeArea(
       child: IndexedStack(index: _index, children: [
-        TarotPage(openSettings: () => setState(() => _index = 2)),
+        DailyTarotPage(openTarot: () => setState(() => _index = 1)),
+        TarotPage(openSettings: () => setState(() => _index = 3)),
         const HistoryPage(),
         const SettingsPage(),
       ]),
@@ -98,6 +100,7 @@ class _HomeState extends State<_Home> {
       selectedIndex: _index,
       onDestinationSelected: (index) => setState(() => _index = index),
       destinations: const [
+        NavigationDestination(icon: Icon(Icons.wb_twilight), label: '오늘'),
         NavigationDestination(icon: Icon(Icons.auto_awesome_outlined), label: '타로'),
         NavigationDestination(icon: Icon(Icons.history), label: '기록'),
         NavigationDestination(icon: Icon(Icons.settings_outlined), label: '설정'),
