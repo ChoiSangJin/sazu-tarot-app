@@ -262,9 +262,9 @@ class _DrawPageState extends State<_DrawPage> {
             const LinearProgressIndicator(),
             if (_waitingForGemini) ...[
               const SizedBox(height: 8),
-              const Semantics(
+              Semantics(
                 liveRegion: true,
-                child: Text('Gemini가 풀이를 작성하고 있어요. 최대 75초까지 걸릴 수 있어요.'),
+                child: const Text('Gemini가 풀이를 작성하고 있어요. 최대 75초까지 걸릴 수 있어요.'),
               ),
             ],
           ],
