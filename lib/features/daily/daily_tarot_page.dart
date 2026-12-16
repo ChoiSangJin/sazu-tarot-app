@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../app/theme.dart';
+import '../share/fortune_share_button.dart';
 import '../tarot/models.dart';
 import '../tarot/tarot_page.dart';
 import '../zodiac/zodiac.dart';
@@ -45,20 +46,37 @@ class _DailyTarotPageState extends State<DailyTarotPage> {
             ),
           ),
         ),
-        const SizedBox(height: 22),
-        Text('오늘의 카드 한 장', style: Theme.of(context).textTheme.headlineMedium),
-        const SizedBox(height: 8),
-        Text(_revealed ? '가볍게 읽는 오늘의 운세' : '카드를 뒤집어 오늘의 운세를 확인해 보세요.'),
-        const SizedBox(height: 20),
-        Center(
-          child: SizedBox(
-            width: 166,
-            child: TarotDrawCard(
-              drawn: reading.card,
-              revealed: _revealed,
-              reveal: () => setState(() => _revealed = true),
+        const SizedBox(height: 16),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(
+              width: 96,
+              child: TarotDrawCard(
+                drawn: reading.card,
+                revealed: _revealed,
+                reveal: () => setState(() => _revealed = true),
+                offline: true,
+              ),
             ),
-          ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('오늘의 카드 한 장', style: Theme.of(context).textTheme.titleLarge),
+                  const SizedBox(height: 8),
+                  if (_revealed)
+                    Text(reading.message)
+                  else
+                    FilledButton(
+                      onPressed: () => setState(() => _revealed = true),
+                      child: const Text('카드 뒤집기'),
+                    ),
+                ],
+              ),
+            ),
+          ],
         ),
         if (_revealed) ...[
           const SizedBox(height: 20),
@@ -68,9 +86,6 @@ class _DailyTarotPageState extends State<DailyTarotPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('오늘의 운세', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: gold)),
-                  Text(reading.message),
-                  const SizedBox(height: 14),
                   Text('오늘 해 볼 일', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: gold)),
                   Text(reading.tip),
                 ],
@@ -78,6 +93,12 @@ class _DailyTarotPageState extends State<DailyTarotPage> {
             ),
           ),
           const SizedBox(height: 16),
+          FortuneShareButton(
+            date: widget.date,
+            title: reading.card.card.name,
+            fortune: reading.message,
+          ),
+          const SizedBox(height: 8),
           OutlinedButton(onPressed: widget.openTarot, child: const Text('내 질문으로 타로 보기')),
         ],
       ],

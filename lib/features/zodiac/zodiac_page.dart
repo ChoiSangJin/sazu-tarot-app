@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../app/theme.dart';
 import '../settings/settings_store.dart';
+import '../share/fortune_share_button.dart';
 import 'animal_sign.dart';
 import 'zodiac.dart';
 
@@ -21,11 +22,13 @@ typedef _Sign = ({String label, String asset, String? dates, String tip});
 class _ZodiacPageState extends State<ZodiacPage> {
   bool _animal = false;
   bool _saving = false;
+  bool _showPicker = false;
 
   Future<void> _save(Future<void> Function() save) async {
     setState(() => _saving = true);
     try {
       await save();
+      if (mounted) setState(() => _showPicker = false);
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -70,14 +73,30 @@ class _ZodiacPageState extends State<ZodiacPage> {
               form.currentState!.save();
               Navigator.pop(context, year);
             },
-            child: const Text('띠 선택'),
+            child: const Text('계산하기'),
           ),
         ],
       ),
     );
     if (!mounted || result == null) return;
+    final sign = AnimalSign.fromBirthYear(result);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('$result년생은 ${sign.label}예요'),
+        content: const Text('양력 1월 1일 기준의 간편 계산입니다. 다른 띠를 원하면 목록에서 직접 선택할 수 있어요.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('취소')),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text('${sign.label} 저장'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) return;
     final settings = context.read<SettingsStore>();
-    await _save(() => settings.saveAnimalSign(AnimalSign.fromBirthYear(result)));
+    await _save(() => settings.saveAnimalSign(sign));
   }
 
   @override
@@ -95,6 +114,10 @@ class _ZodiacPageState extends State<ZodiacPage> {
         for (final sign in Zodiac.values)
           (label: sign.label, asset: 'assets/fortune/western/${sign.name}.svg', dates: sign.dates, tip: sign.tip),
     ];
+    final fortune = _animal && animal != null
+        ? dailyAnimalFortune(widget.date, animal)
+        : dailyFortune(widget.date, sign: zodiac);
+    final showPicker = selected == null || _showPicker;
     final theme = Theme.of(context).textTheme;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
@@ -106,7 +129,10 @@ class _ZodiacPageState extends State<ZodiacPage> {
           ],
           selected: {_animal},
           onSelectionChanged: _saving ? null : (selection) {
-            setState(() => _animal = selection.single);
+            setState(() {
+              _animal = selection.single;
+              _showPicker = false;
+            });
           },
         ),
         const SizedBox(height: 18),
@@ -115,15 +141,23 @@ class _ZodiacPageState extends State<ZodiacPage> {
         const SizedBox(height: 14),
         if (selected == null)
           Text('내 $kind 선택', style: theme.headlineSmall)
-        else
-          _FortuneCard(
-            sign: signs[selected],
-            fortune: _animal
-                ? dailyAnimalFortune(widget.date, animal!)
-                : dailyFortune(widget.date, sign: zodiac),
+        else ...[
+          _FortuneCard(sign: signs[selected], fortune: fortune),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              FortuneShareButton(date: widget.date, title: signs[selected].label, fortune: fortune),
+              TextButton(
+                onPressed: _saving ? null : () => setState(() => _showPicker = !_showPicker),
+                child: Text(_showPicker ? '선택 목록 닫기' : '$kind 바꾸기'),
+              ),
+            ],
           ),
+        ],
         const SizedBox(height: 20),
-        if (_animal) ...[
+        if (_animal && showPicker) ...[
           Align(
             alignment: Alignment.centerLeft,
             child: OutlinedButton(
@@ -133,10 +167,7 @@ class _ZodiacPageState extends State<ZodiacPage> {
           ),
           const SizedBox(height: 10),
         ],
-        if (selected != null) ...[
-          Text('$kind 바꾸기', style: theme.titleMedium),
-          const SizedBox(height: 12),
-        ],
+        if (showPicker)
         LayoutBuilder(
           builder: (context, constraints) {
             const gap = 8.0;
