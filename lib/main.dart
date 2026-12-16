@@ -157,7 +157,7 @@ class _HomeState extends State<_Home> {
           date: _date,
           openTarot: () => setState(() => _index = 1),
         ),
-        TarotPage(openSettings: () => setState(() => _index = 3)),
+        const TarotPage(),
         ZodiacPage(date: _date),
         const SettingsPage(),
       ]),

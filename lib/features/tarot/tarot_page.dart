@@ -7,15 +7,14 @@ import '../../app/theme.dart';
 import '../history/history_store.dart';
 import '../settings/settings_page.dart';
 import '../settings/settings_store.dart';
+import 'basic_reading.dart';
 import 'gemini_service.dart';
 import 'models.dart';
 import 'result_page.dart';
 import 'tarot_card_art.dart';
 
 class TarotPage extends StatefulWidget {
-  const TarotPage({super.key, required this.openSettings});
-
-  final VoidCallback openSettings;
+  const TarotPage({super.key});
 
   @override
   State<TarotPage> createState() => _TarotPageState();
@@ -24,12 +23,7 @@ class TarotPage extends StatefulWidget {
 class _TarotPageState extends State<TarotPage> {
   final _question = TextEditingController();
   final _form = GlobalKey<FormState>();
-  static const _presets = {
-    '연애': '지금 내 연애에서 가장 살펴봐야 할 점은 무엇인가요?',
-    '직장/이직': '지금 내 커리어에서 어떤 방향을 고려해 볼까요?',
-    '금전': '지금 내 소비와 저축 습관에서 무엇을 돌아봐야 할까요?',
-    '인간관계': '이 관계를 더 잘 이해하기 위해 무엇을 살펴봐야 할까요?',
-  };
+  ReadingTopic _topic = ReadingTopic.general;
   Spread _spread = Spread.single;
 
   @override
@@ -40,27 +34,12 @@ class _TarotPageState extends State<TarotPage> {
 
   Future<void> _draw() async {
     if (!_form.currentState!.validate()) return;
-    if (context.read<SettingsStore>().apiKey.isEmpty) {
-      final open = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Gemini API 키가 필요해요'),
-          content: const Text('카드 풀이를 받으려면 설정에서 Google AI Studio API 키를 저장하세요.'),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('닫기')),
-            FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('설정 열기')),
-          ],
-        ),
-      );
-      if (mounted && open == true) widget.openSettings();
-      return;
-    }
     FocusScope.of(context).unfocus();
     final question = _question.text.trim();
     final spread = _spread;
     final cards = context.read<TarotDeck>().draw(spread);
     await Navigator.push<void>(context, MaterialPageRoute(
-      builder: (_) => _DrawPage(question: question, spread: spread, cards: cards),
+      builder: (_) => _DrawPage(question: question, spread: spread, cards: cards, topic: _topic),
     ));
   }
 
@@ -85,11 +64,18 @@ class _TarotPageState extends State<TarotPage> {
         Text('어떤 고민이 있나요?', style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 12),
         Wrap(spacing: 8, runSpacing: 6, children: [
-          for (final preset in _presets.entries)
-            ActionChip(label: Text(preset.key), onPressed: () {
-              _question.text = preset.value;
-              _question.selection = TextSelection.collapsed(offset: _question.text.length);
-            }),
+          for (final topic in ReadingTopic.values)
+            ChoiceChip(
+              label: Text(topic.label),
+              selected: _topic == topic,
+              onSelected: (_) {
+                setState(() => _topic = topic);
+                if (_question.text.trim().isEmpty ||
+                    ReadingTopic.values.any((item) => item.question == _question.text)) {
+                  _question.text = topic.question;
+                }
+              },
+            ),
         ]),
         const SizedBox(height: 12),
         TextFormField(
@@ -123,10 +109,11 @@ class _TarotPageState extends State<TarotPage> {
 }
 
 class _DrawPage extends StatefulWidget {
-  const _DrawPage({required this.question, required this.spread, required this.cards});
+  const _DrawPage({required this.question, required this.spread, required this.cards, required this.topic});
   final String question;
   final Spread spread;
   final List<DrawnCard> cards;
+  final ReadingTopic topic;
 
   @override
   State<_DrawPage> createState() => _DrawPageState();
@@ -138,8 +125,20 @@ class _DrawPageState extends State<_DrawPage> {
   String? _error;
   TarotReading? _reading;
 
-  Future<void> _interpret() async {
+  Future<void> _editSettings() => Navigator.push<void>(
+    context,
+    MaterialPageRoute(builder: (_) => Scaffold(
+      appBar: AppBar(title: const Text('Gemini 설정')),
+      body: const SafeArea(child: SettingsPage()),
+    )),
+  );
+
+  Future<void> _interpret({required bool useGemini}) async {
     final settings = context.read<SettingsStore>();
+    if (useGemini && settings.apiKey.isEmpty) {
+      await _editSettings();
+      return;
+    }
     final service = context.read<GeminiService>();
     final history = context.read<HistoryStore>();
     setState(() {
@@ -147,10 +146,16 @@ class _DrawPageState extends State<_DrawPage> {
       _busy = true;
     });
     try {
-      final reading = _reading ??= await service.interpret(
-        key: settings.apiKey, model: settings.model,
-        question: widget.question, cards: widget.cards,
-      );
+      final pending = _reading;
+      final reading = pending != null && pending.isBasic != useGemini
+          ? pending
+          : useGemini
+              ? await service.interpret(
+                  key: settings.apiKey, model: settings.model,
+                  question: widget.question, cards: widget.cards,
+                )
+              : basicReading(widget.topic, widget.cards);
+      _reading = reading;
       await history.save(widget.question, widget.spread, reading);
       if (!mounted) return;
       Navigator.pushReplacement<void, void>(context, MaterialPageRoute(
@@ -205,20 +210,20 @@ class _DrawPageState extends State<_DrawPage> {
             Semantics(liveRegion: true, child: Text(error)),
             if (_reading == null)
               TextButton(
-                onPressed: () => Navigator.push<void>(
-                  context,
-                  MaterialPageRoute(builder: (_) => Scaffold(
-                    appBar: AppBar(title: const Text('Gemini 설정')),
-                    body: const SafeArea(child: SettingsPage()),
-                  )),
-                ),
+                onPressed: _busy ? null : _editSettings,
                 child: const Text('Gemini 설정 수정'),
               ),
             const SizedBox(height: 12),
           ],
           FilledButton(
-            onPressed: _busy || _revealed.length != widget.cards.length ? null : _interpret,
-            child: Text(_busy ? '풀이 확인 중…' : _reading != null ? '다시 저장' : '풀이 받기'),
+            onPressed: _busy || _revealed.length != widget.cards.length
+                ? null : () => _interpret(useGemini: false),
+            child: const Text('기본 풀이'),
+          ),
+          OutlinedButton(
+            onPressed: _busy || _revealed.length != widget.cards.length
+                ? null : () => _interpret(useGemini: true),
+            child: const Text('Gemini로 자세히 보기'),
           ),
           if (_busy) const LinearProgressIndicator(),
         ],

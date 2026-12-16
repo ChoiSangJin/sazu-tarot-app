@@ -5,7 +5,8 @@ import 'package:flutter/services.dart';
 
 enum Spread {
   single('1장 · 핵심 답변', ['핵심']),
-  three('3장 · 과거·현재·미래', ['과거', '현재', '미래']);
+  three('3장 · 과거·현재·미래', ['과거', '현재', '미래']),
+  action('3장 · 상황·주의점·다음 행동', ['상황', '주의점', '다음 행동']);
 
   const Spread(this.label, this.positions);
   final String label;
@@ -47,13 +48,15 @@ class DrawnCard {
   final String position;
   final bool reversed;
 
+  List<String> get keywords => reversed ? card.reversed : card.upright;
+
   String get direction => reversed ? '역방향' : '정방향';
 
   Map<String, Object> toPrompt() => {
         'card_name': card.name,
         'direction': direction,
         'position': position,
-        'traditional_keywords': reversed ? card.reversed : card.upright,
+        'traditional_keywords': keywords,
       };
 }
 
@@ -110,7 +113,7 @@ class CardInterpretation {
 }
 
 class TarotReading {
-  const TarotReading(this.summary, this.keywords, this.cards, this.advice);
+  const TarotReading(this.summary, this.keywords, this.cards, this.advice, {this.isBasic = false});
 
   factory TarotReading.fromJson(Map<String, dynamic> json) {
     final keywords = json['keywords'];
@@ -129,6 +132,7 @@ class TarotReading {
         return CardInterpretation.fromJson(card);
       }).toList(),
       requiredText(json['action_advice']),
+      isBasic: json['is_basic'] == true,
     );
   }
 
@@ -136,11 +140,13 @@ class TarotReading {
   final List<String> keywords;
   final List<CardInterpretation> cards;
   final String advice;
+  final bool isBasic;
 
   Map<String, Object> toJson() => {
         'summary': summary,
         'keywords': keywords,
         'card_interpretations': cards.map((card) => card.toJson()).toList(),
         'action_advice': advice,
+        if (isBasic) 'is_basic': true,
       };
 }
