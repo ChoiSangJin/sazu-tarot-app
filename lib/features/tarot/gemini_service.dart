@@ -91,7 +91,7 @@ class GeminiService {
     return models.toList()..sort();
   }
 
-  Future<Map<String, dynamic>> _generate(String key, String model, Map<String, Object> payload, {required Duration timeout}) async {
+  Future<Map<String, dynamic>> _generate(String key, String model, Map<String, Object> payload, {required Duration timeout, bool connectionTest = false}) async {
     final apiKey = key.trim();
     if (apiKey.isEmpty) {
       throw const GeminiException('Gemini API 키를 입력해 주세요.', checkSettings: true);
@@ -121,6 +121,9 @@ class GeminiService {
       }
       return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     } on TimeoutException {
+      if (connectionTest) {
+        throw const GeminiException('모델 조회는 성공했지만 짧은 응답 생성이 25초 안에 끝나지 않았어요.');
+      }
       throw const GeminiException('Gemini 응답을 제시간에 받지 못했어요. 같은 카드로 다시 요청하거나 기본 풀이를 열 수 있어요.');
     } on http.ClientException {
       throw const GeminiException('인터넷 연결을 확인하고 다시 시도해 주세요.');
@@ -145,31 +148,62 @@ class GeminiService {
   }
 
   Future<void> testConnection(String key, String model) async {
+    final modelId = parseGeminiModel(model);
+    if (modelId == null) {
+      throw const GeminiException('Gemini 모델 ID를 확인해 주세요.', checkSettings: true);
+    }
+    final apiKey = key.trim();
+    if (apiKey.isEmpty) {
+      throw const GeminiException('Gemini API 키를 입력해 주세요.', checkSettings: true);
+    }
     try {
-      final data = await _generate(key, model, {
+      final response = await client.get(
+        Uri.https('generativelanguage.googleapis.com', '/v1beta/models/$modelId'),
+        headers: {'x-goog-api-key': apiKey},
+      ).timeout(const Duration(seconds: 10));
+      if (response.statusCode != 200) {
+        final failure = _generationError(response);
+        final status = response.statusCode;
+        final message = failure.message;
+        throw GeminiException('모델 조회 실패 (HTTP $status). $message',
+            checkSettings: failure.checkSettings);
+      }
+      final metadata = jsonDecode(utf8.decode(response.bodyBytes)) as Map;
+      final methods = metadata['supportedGenerationMethods'] as List?;
+      if (methods == null || !methods.contains('generateContent')) {
+        throw const GeminiException('선택한 모델은 응답 생성을 지원하지 않아요.', checkSettings: true);
+      }
+    } on TimeoutException {
+      throw const GeminiException('모델 조회에 10초 동안 응답이 없었어요. 휴대폰 연결을 확인해 주세요.');
+    } on http.ClientException {
+      throw const GeminiException('모델을 조회하지 못했어요. 인터넷 연결을 확인해 주세요.');
+    } on FormatException {
+      throw const GeminiException('모델 조회 응답을 읽을 수 없어요.');
+    } on TypeError {
+      throw const GeminiException('모델 조회 응답을 읽을 수 없어요.');
+    }
+
+    try {
+      final data = await _generate(apiKey, modelId, {
         'contents': [
-          {'parts': [{'text': 'Return the JSON string "OK".'}]},
+          {'parts': [{'text': 'Reply with one short word.'}]},
         ],
-        'generationConfig': {
-          'responseMimeType': 'application/json',
-          'responseSchema': {'type': 'STRING', 'enum': ['OK']},
-        },
-      }, timeout: const Duration(seconds: 25));
+      }, timeout: const Duration(seconds: 25), connectionTest: true);
       final candidates = data['candidates'] as List;
       final candidate = candidates.first as Map;
       final parts = (candidate['content'] as Map)['parts'] as List;
       if (candidate['finishReason'] == 'STOP' && parts.cast<Map>().any(
-        (part) => part['thought'] != true && (part['text'] as String?)?.trim() == '"OK"',
+        (part) => part['thought'] != true && part['text'] is String && (part['text'] as String).trim().isNotEmpty,
       )) {
         return;
       }
       throw const FormatException('Unexpected connection test response');
     } on FormatException {
-      throw const GeminiException('모델의 테스트 응답을 확인할 수 없어요. 다른 모델을 선택해 보세요.');
+      throw const GeminiException('모델 조회는 성공했지만 텍스트 응답을 확인할 수 없어요. 다른 모델을 선택해 보세요.');
     } on TypeError {
-      throw const GeminiException('모델의 테스트 응답을 확인할 수 없어요. 다른 모델을 선택해 보세요.');
+      throw const GeminiException('모델 조회는 성공했지만 텍스트 응답을 확인할 수 없어요. 다른 모델을 선택해 보세요.');
     } on StateError {
-      throw const GeminiException('모델의 테스트 응답을 확인할 수 없어요. 다른 모델을 선택해 보세요.');
+      throw const GeminiException('모델 조회는 성공했지만 텍스트 응답을 확인할 수 없어요. 다른 모델을 선택해 보세요.');
     }
   }
 
