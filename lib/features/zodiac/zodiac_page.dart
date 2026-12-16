@@ -6,6 +6,7 @@ import '../../app/theme.dart';
 import '../settings/settings_store.dart';
 import '../share/fortune_share_button.dart';
 import 'animal_sign.dart';
+import 'fortune_details.dart';
 import 'zodiac.dart';
 
 class ZodiacPage extends StatefulWidget {
@@ -115,8 +116,8 @@ class _ZodiacPageState extends State<ZodiacPage> {
           (label: sign.label, asset: 'assets/fortune/western/${sign.name}.svg', dates: sign.dates, tip: sign.tip),
     ];
     final fortune = _animal && animal != null
-        ? dailyAnimalFortune(widget.date, animal)
-        : dailyFortune(widget.date, sign: zodiac);
+        ? dailyAnimalTheme(widget.date, animal)
+        : dailyZodiacTheme(widget.date, sign: zodiac);
     final showPicker = selected == null || _showPicker;
     final theme = Theme.of(context).textTheme;
     return ListView(
@@ -145,14 +146,15 @@ class _ZodiacPageState extends State<ZodiacPage> {
           _FortuneCard(
             sign: signs[selected],
             fortune: fortune,
-            tip: dailyFortuneTip(widget.date, selected, signs[selected].tip),
+            tip: fortune.tip ?? dailyFortuneTip(widget.date, selected, signs[selected].tip),
+            luckyColor: luckyColorFor(widget.date, selected + (_animal ? Zodiac.values.length : 0)),
           ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
             runSpacing: 6,
             children: [
-              FortuneShareButton(date: widget.date, title: signs[selected].label, fortune: fortune),
+              FortuneShareButton(date: widget.date, title: signs[selected].label, fortune: fortune.text),
               TextButton(
                 onPressed: _saving ? null : () => setState(() => _showPicker = !_showPicker),
                 child: Text(_showPicker ? '선택 목록 닫기' : '$kind 바꾸기'),
@@ -215,10 +217,16 @@ class _ZodiacPageState extends State<ZodiacPage> {
 }
 
 class _FortuneCard extends StatelessWidget {
-  const _FortuneCard({required this.sign, required this.fortune, required this.tip});
+  const _FortuneCard({
+    required this.sign,
+    required this.fortune,
+    required this.tip,
+    required this.luckyColor,
+  });
 
   final _Sign sign;
-  final String fortune;
+  final FortuneTheme fortune;
+  final LuckyColor luckyColor;
   final String tip;
 
   @override
@@ -261,13 +269,36 @@ class _FortuneCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Text(fortune, style: theme.titleLarge?.copyWith(height: 1.4)),
+          Text(fortune.text, style: theme.titleLarge?.copyWith(height: 1.4)),
           const SizedBox(height: 14),
           const Divider(),
           const SizedBox(height: 6),
           Text('오늘 해 볼 일', style: theme.labelLarge?.copyWith(color: purple)),
           const SizedBox(height: 4),
           Text(tip),
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              Chip(
+                avatar: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Color(luckyColor.argb),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: border),
+                  ),
+                  child: const SizedBox.square(dimension: 14),
+                ),
+                label: Text('행운의 색 · ${luckyColor.name}'),
+              ),
+              if (fortune.item case final item?)
+                Chip(
+                  avatar: const Icon(Icons.auto_awesome_outlined, size: 16),
+                  label: Text('행운의 물건 · $item'),
+                ),
+            ],
+          ),
         ],
       ),
     );

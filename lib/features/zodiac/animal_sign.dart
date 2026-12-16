@@ -1,3 +1,5 @@
+import 'fortune_details.dart';
+
 enum AnimalSign {
   rat('쥐띠', '정보를 한곳에 모아 두면 다음 선택이 쉬워져요.'),
   ox('소띠', '지금 하고 있는 일을 한 단계만 더 진행해 보세요.'),
@@ -61,9 +63,15 @@ const _animalFortunes = [
   '주변의 좋은 습관 하나를 발견해 내 방식으로 써 보세요.',
 ];
 
-String dailyAnimalFortune(DateTime date, AnimalSign sign) {
-  final day = DateTime.utc(date.year, date.month, date.day)
-      .difference(DateTime.utc(2000))
-      .inDays;
-  return _animalFortunes[(day * 7 + sign.index * 3) % _animalFortunes.length];
+String dailyAnimalFortune(DateTime date, AnimalSign sign) =>
+    dailyAnimalTheme(date, sign).text;
+
+FortuneTheme dailyAnimalTheme(DateTime date, AnimalSign sign) {
+  final offset = sign.index * 3;
+  final index = (fortuneDay(date) * 7 + offset) %
+      (_animalFortunes.length + extraFortuneThemes.length);
+  if (index < _animalFortunes.length) {
+    return (text: _animalFortunes[index], tip: null, item: null);
+  }
+  return extraFortuneThemes[index - _animalFortunes.length];
 }
