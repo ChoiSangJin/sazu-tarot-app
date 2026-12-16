@@ -20,11 +20,18 @@ void main() {
     }
   });
 
-  test('connection test requires a structured response from the selected model', () async {
+  test('connection test checks model access before requesting a short reply', () async {
+    final requests = <String>[];
     final service = GeminiService(MockClient((request) async {
+      requests.add(request.method);
+      expect(request.headers['x-goog-api-key'], 'key');
+      if (request.method == 'GET') {
+        expect(request.url.path, '/v1beta/models/gemini-flash');
+        return http.Response('{"supportedGenerationMethods":["generateContent"]}', 200);
+      }
       expect(request.url.path, '/v1beta/models/gemini-flash:generateContent');
       expect(request.headers['x-goog-api-key'], 'key');
-      expect(request.body, contains('responseSchema'));
+      expect(request.body, isNot(contains('responseSchema')));
       return http.Response(jsonEncode({
         'candidates': [
           {'finishReason': 'STOP', 'content': {'parts': [{'text': '"OK"'}]}},
@@ -32,6 +39,7 @@ void main() {
       }), 200);
     }));
     await service.testConnection(' key ', 'gemini-flash');
+    expect(requests, ['GET', 'POST']);
   });
 
   test('connection test distinguishes key, model, quota, and network failures', () async {
