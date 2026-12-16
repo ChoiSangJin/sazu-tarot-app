@@ -1,3 +1,5 @@
+import 'fortune_details.dart';
+
 enum Zodiac {
   aries('양자리', '3/21–4/19', '떠오른 생각을 작은 행동으로 옮겨 보세요.'),
   taurus('황소자리', '4/20–5/20', '익숙한 공간을 조금 손보면 기분도 달라져요.'),
@@ -60,12 +62,17 @@ const _fortunes = [
   '오늘은 새 일을 늘리기보다 이미 시작한 일을 이어 가기 좋아요.',
 ];
 
-String dailyFortune(DateTime date, {Zodiac? sign}) {
-  final day = DateTime.utc(date.year, date.month, date.day)
-      .difference(DateTime.utc(2000))
-      .inDays;
+String dailyFortune(DateTime date, {Zodiac? sign}) =>
+    dailyZodiacTheme(date, sign: sign).text;
+
+FortuneTheme dailyZodiacTheme(DateTime date, {Zodiac? sign}) {
   final offset = sign == null ? 0 : (sign.index + 1) * 7;
-  return _fortunes[(day * 5 + offset) % _fortunes.length];
+  final index = (fortuneDay(date) * 5 + offset) %
+      (_fortunes.length + extraFortuneThemes.length);
+  if (index < _fortunes.length) {
+    return (text: _fortunes[index], tip: null, item: null);
+  }
+  return extraFortuneThemes[index - _fortunes.length];
 }
 
 String dailyFortuneTip(DateTime date, int signIndex, String signTip) {
@@ -79,8 +86,5 @@ String dailyFortuneTip(DateTime date, int signIndex, String signTip) {
     '해야 할 일 가운데 꼭 오늘 할 것만 한 가지로 좁혀 보세요.',
     '오늘 새로 알게 된 것을 자기 전에 한 줄로 남겨 보세요.',
   ];
-  final day = DateTime.utc(date.year, date.month, date.day)
-      .difference(DateTime.utc(2000))
-      .inDays;
-  return actions[(day + signIndex) % actions.length];
+  return actions[(fortuneDay(date) + signIndex) % actions.length];
 }
