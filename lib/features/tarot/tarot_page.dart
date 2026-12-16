@@ -124,6 +124,8 @@ class _DrawPageState extends State<_DrawPage> {
   bool _busy = false;
   String? _error;
   bool _geminiError = false;
+  bool _waitingForGemini = false;
+  bool _showGeminiSettings = false;
   TarotReading? _reading;
   TarotReading? _savedBasic;
 
@@ -146,6 +148,8 @@ class _DrawPageState extends State<_DrawPage> {
     setState(() {
       _error = null;
       _geminiError = false;
+      _showGeminiSettings = false;
+      _waitingForGemini = useGemini;
       _busy = true;
     });
     try {
@@ -191,6 +195,7 @@ class _DrawPageState extends State<_DrawPage> {
         setState(() {
           _error = error.message;
           _geminiError = true;
+          _showGeminiSettings = error.checkSettings;
         });
       }
     } catch (_) {
@@ -236,7 +241,7 @@ class _DrawPageState extends State<_DrawPage> {
           const SizedBox(height: 24),
           if (_error case final error?) ...[
             Semantics(liveRegion: true, child: Text(error)),
-            if (_geminiError)
+            if (_showGeminiSettings)
               TextButton(
                 onPressed: _busy ? null : _editSettings,
                 child: const Text('Gemini 설정 수정'),
@@ -251,9 +256,18 @@ class _DrawPageState extends State<_DrawPage> {
           OutlinedButton(
             onPressed: _busy || _revealed.length != widget.cards.length
                 ? null : () => _interpret(useGemini: true),
-            child: const Text('Gemini로 자세히 보기'),
+            child: Text(_geminiError ? '같은 카드로 Gemini 재시도' : 'Gemini로 자세히 보기'),
           ),
-          if (_busy) const LinearProgressIndicator(),
+          if (_busy) ...[
+            const LinearProgressIndicator(),
+            if (_waitingForGemini) ...[
+              const SizedBox(height: 8),
+              Semantics(
+                liveRegion: true,
+                child: const Text('Gemini가 풀이를 작성하고 있어요. 최대 75초까지 걸릴 수 있어요.'),
+              ),
+            ],
+          ],
         ],
       ),
     ),
