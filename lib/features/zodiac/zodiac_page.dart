@@ -83,7 +83,7 @@ class _ZodiacPageState extends State<ZodiacPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('${result}년생은 ${sign.label}예요'),
+        title: Text('$result년생은 ${sign.label}예요'),
         content: const Text('양력 1월 1일 기준의 간편 계산입니다. 다른 띠를 원하면 목록에서 직접 선택할 수 있어요.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: const Text('취소')),
