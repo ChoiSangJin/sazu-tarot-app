@@ -124,6 +124,7 @@ class _DrawPageState extends State<_DrawPage> {
   bool _busy = false;
   String? _error;
   TarotReading? _reading;
+  TarotReading? _savedBasic;
 
   Future<void> _editSettings() => Navigator.push<void>(
     context,
@@ -147,7 +148,9 @@ class _DrawPageState extends State<_DrawPage> {
     });
     try {
       final pending = _reading;
-      final reading = pending != null && pending.isBasic != useGemini
+      final reading = !useGemini && _savedBasic != null
+          ? _savedBasic!
+          : pending != null && pending.isBasic != useGemini
           ? pending
           : useGemini
               ? await service.interpret(
@@ -156,8 +159,26 @@ class _DrawPageState extends State<_DrawPage> {
                 )
               : basicReading(widget.topic, widget.cards);
       _reading = reading;
-      await history.save(widget.question, widget.spread, reading);
+      if (!identical(reading, _savedBasic)) {
+        await history.save(widget.question, widget.spread, reading);
+        if (reading.isBasic) _savedBasic = reading;
+      }
       if (!mounted) return;
+      if (reading.isBasic) {
+        final upgrade = await Navigator.push<bool>(context, MaterialPageRoute(
+          builder: (context) => ResultPage(
+            question: widget.question,
+            spread: widget.spread,
+            reading: reading,
+            onGemini: () => Navigator.pop(context, true),
+          ),
+        ));
+        if (mounted && upgrade == true) {
+          setState(() => _busy = false);
+          await _interpret(useGemini: true);
+        }
+        return;
+      }
       Navigator.pushReplacement<void, void>(context, MaterialPageRoute(
         builder: (_) => ResultPage(
           question: widget.question, spread: widget.spread, reading: reading,
