@@ -50,6 +50,14 @@ const _fortunes = [
   '평소와 다른 방식으로 쉬어 가면 기분이 달라져요.',
   '짧은 대화에서 생각을 정리할 실마리를 얻을 수 있어요.',
   '오늘 끝낼 일과 내일로 미룰 일을 나눠 보세요.',
+  '정리되지 않은 생각은 말로 풀어 보면 방향이 보여요.',
+  '놓치고 있던 사람의 강점을 알아보기 좋은 날이에요.',
+  '가까운 목표 하나를 끝내면 다음 일이 한결 쉬워져요.',
+  '예전에는 망설였던 선택을 지금 기준으로 살펴보세요.',
+  '내가 원하는 바를 짧고 분명하게 말하기 좋아요.',
+  '작은 불편을 해결하면 하루가 생각보다 편해질 수 있어요.',
+  '결과보다 과정에서 무엇을 배웠는지 돌아보세요.',
+  '오늘은 새 일을 늘리기보다 이미 시작한 일을 이어 가기 좋아요.',
 ];
 
 String dailyFortune(DateTime date, {Zodiac? sign}) {
@@ -58,4 +66,21 @@ String dailyFortune(DateTime date, {Zodiac? sign}) {
       .inDays;
   final offset = sign == null ? 0 : (sign.index + 1) * 7;
   return _fortunes[(day * 5 + offset) % _fortunes.length];
+}
+
+String dailyFortuneTip(DateTime date, int signIndex, String signTip) {
+  final actions = [
+    signTip,
+    '오늘 가장 궁금한 일에 관해 확인할 질문을 하나 적어 보세요.',
+    '10분 동안 가장 중요한 일 하나만 진행해 보세요.',
+    '잘하고 있는 일 하나를 떠올리고 내일도 이어 갈 방법을 적으세요.',
+    '잠시 자리를 벗어나 좋아하는 음악 한 곡을 들어 보세요.',
+    '연락을 미뤄 온 사람에게 가벼운 안부를 건네 보세요.',
+    '해야 할 일 가운데 꼭 오늘 할 것만 한 가지로 좁혀 보세요.',
+    '오늘 새로 알게 된 것을 자기 전에 한 줄로 남겨 보세요.',
+  ];
+  final day = DateTime.utc(date.year, date.month, date.day)
+      .difference(DateTime.utc(2000))
+      .inDays;
+  return actions[(day + signIndex) % actions.length];
 }
