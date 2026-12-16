@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:sazu_tarot_app/features/tarot/gemini_service.dart';
 
 class _SlowClient extends http.BaseClient {
-  bool aborted = false;
+  final aborted = Completer<void>();
   int requests = 0;
 
   @override
@@ -14,7 +14,7 @@ class _SlowClient extends http.BaseClient {
     final result = Completer<http.StreamedResponse>();
     final abortable = request as http.AbortableRequest;
     abortable.abortTrigger!.then((_) {
-      aborted = true;
+      aborted.complete();
       result.completeError(http.ClientException('request aborted'));
     });
     return result.future;
@@ -31,7 +31,7 @@ void main() {
           .having((error) => error.message, 'message', contains('제시간에'))
           .having((error) => error.checkSettings, 'checkSettings', isFalse)),
     );
-    expect(client.aborted, isTrue);
+    await client.aborted.future.timeout(const Duration(seconds: 1));
     expect(client.requests, 1);
   });
 }
