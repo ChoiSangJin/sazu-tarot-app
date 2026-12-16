@@ -123,6 +123,7 @@ class _DrawPageState extends State<_DrawPage> {
   final _revealed = <int>{};
   bool _busy = false;
   String? _error;
+  bool _geminiError = false;
   TarotReading? _reading;
   TarotReading? _savedBasic;
 
@@ -144,6 +145,7 @@ class _DrawPageState extends State<_DrawPage> {
     final history = context.read<HistoryStore>();
     setState(() {
       _error = null;
+      _geminiError = false;
       _busy = true;
     });
     try {
@@ -185,7 +187,12 @@ class _DrawPageState extends State<_DrawPage> {
         ),
       ));
     } on GeminiException catch (error) {
-      if (mounted) setState(() => _error = error.message);
+      if (mounted) {
+        setState(() {
+          _error = error.message;
+          _geminiError = true;
+        });
+      }
     } catch (_) {
       if (mounted) {
         setState(() => _error = '풀이를 기기에 저장할 수 없어요. 다시 저장해 주세요.');
@@ -229,7 +236,7 @@ class _DrawPageState extends State<_DrawPage> {
           const SizedBox(height: 24),
           if (_error case final error?) ...[
             Semantics(liveRegion: true, child: Text(error)),
-            if (_reading == null)
+            if (_geminiError)
               TextButton(
                 onPressed: _busy ? null : _editSettings,
                 child: const Text('Gemini 설정 수정'),

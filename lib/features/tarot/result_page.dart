@@ -78,7 +78,17 @@ class ResultPage extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                         child: AspectRatio(
                           aspectRatio: 0.62,
-                          child: TarotCardArt(card: artwork, reversed: card.direction == '역방향'),
+                          child: Semantics(
+                            button: true,
+                            label: '${artwork.name} 카드 의미',
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () => _showCardMeaning(context, artwork),
+                              child: TarotCardArt(
+                                card: artwork, reversed: card.direction == '역방향',
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
