@@ -1,7 +1,7 @@
 name: sazu_tarot_app
 description: 오늘의 운세, 타로, 별자리를 보는 한국어 앱
 publish_to: none
-version: 1.3.0+6
+version: 1.4.0+7
 environment:
   sdk: ^3.9.0
 dependencies:
@@ -13,6 +13,8 @@ dependencies:
   shared_preferences: ^2.5.3
   sqflite: ^2.4.2
   http: ^1.5.0
+  cached_network_image: ^3.4.1
+  share_plus: ^11.1.0
   flutter_svg: ^2.2.3
   path: ^1.9.1
 dev_dependencies:
@@ -24,6 +26,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/tarot_cards.json
+    - assets/tarot/daily/
     - assets/fortune/western/
     - assets/fortune/animals/
     - assets/fortune/TABLER-LICENSE.txt

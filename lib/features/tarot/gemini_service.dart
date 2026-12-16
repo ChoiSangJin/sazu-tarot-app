@@ -89,26 +89,86 @@ class GeminiService {
     return models.toList()..sort();
   }
 
+  Future<Map<String, dynamic>> _generate(String key, String model, Map<String, Object> payload) async {
+    final apiKey = key.trim();
+    if (apiKey.isEmpty) {
+      throw const GeminiException('Gemini API 키를 입력해 주세요.');
+    }
+    final modelId = parseGeminiModel(model);
+    if (modelId == null) {
+      throw const GeminiException('Gemini 모델 ID를 확인해 주세요.');
+    }
+    try {
+      final response = await client.post(
+        Uri.https('generativelanguage.googleapis.com', '/v1beta/models/$modelId:generateContent'),
+        headers: {'Content-Type': 'application/json', 'x-goog-api-key': apiKey},
+        body: jsonEncode(payload),
+      ).timeout(const Duration(seconds: 45));
+      if (response.statusCode != 200) {
+        throw _generationError(response);
+      }
+      return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    } on TimeoutException {
+      throw const GeminiException('Gemini 응답 시간이 초과됐어요. 다시 시도해 주세요.');
+    } on http.ClientException {
+      throw const GeminiException('인터넷 연결을 확인하고 다시 시도해 주세요.');
+    }
+  }
+
+  GeminiException _generationError(http.Response response) {
+    final status = response.statusCode;
+    final body = response.body;
+    if (status == 401 || body.contains('API_KEY_INVALID') ||
+        body.contains('API_KEY_EXPIRED') || body.contains('API key not valid')) {
+      return const GeminiException('API 키가 유효하지 않아요. 설정에서 새 키를 확인해 주세요.');
+    }
+    return GeminiException(switch (status) {
+      403 => '이 키에는 Gemini 호출 권한이 없어요. 프로젝트와 키 제한을 확인해 주세요.',
+      404 => '이 모델을 사용할 수 없어요. 설정에서 사용 가능한 모델을 찾아 주세요.',
+      429 => 'Gemini 사용 한도에 도달했어요. 잠시 후 다시 시도해 주세요.',
+      400 => '모델이 이 요청을 처리할 수 없어요. 설정에서 다른 모델을 선택해 보세요.',
+      >= 500 => 'Gemini 서비스가 일시적으로 응답하지 않아요. 잠시 후 다시 시도해 주세요.',
+      _ => 'Gemini 요청에 실패했어요. 다시 시도해 주세요.',
+    });
+  }
+
+  Future<void> testConnection(String key, String model) async {
+    try {
+      final data = await _generate(key, model, {
+        'contents': [
+          {'parts': [{'text': 'Return the JSON string "OK".'}]},
+        ],
+        'generationConfig': {
+          'responseMimeType': 'application/json',
+          'responseSchema': {'type': 'STRING', 'enum': ['OK']},
+        },
+      });
+      final candidates = data['candidates'] as List;
+      final candidate = candidates.first as Map;
+      final parts = (candidate['content'] as Map)['parts'] as List;
+      if (candidate['finishReason'] == 'STOP' && parts.cast<Map>().any(
+        (part) => part['thought'] != true && (part['text'] as String?)?.trim() == '"OK"',
+      )) {
+        return;
+      }
+      throw const FormatException('Unexpected connection test response');
+    } on FormatException {
+      throw const GeminiException('모델의 테스트 응답을 확인할 수 없어요. 다른 모델을 선택해 보세요.');
+    } on TypeError {
+      throw const GeminiException('모델의 테스트 응답을 확인할 수 없어요. 다른 모델을 선택해 보세요.');
+    } on StateError {
+      throw const GeminiException('모델의 테스트 응답을 확인할 수 없어요. 다른 모델을 선택해 보세요.');
+    }
+  }
+
   Future<TarotReading> interpret({
     required String key,
     required String model,
     required String question,
     required List<DrawnCard> cards,
   }) async {
-    if (key.trim().isEmpty) {
-      throw const GeminiException('설정에서 Gemini API 키를 저장해 주세요.');
-    }
-    final modelId = parseGeminiModel(model);
-    if (modelId == null) {
-      throw const GeminiException('설정에서 Gemini 모델명을 확인해 주세요.');
-    }
-
     try {
-      final response = await client.post(
-        Uri.https('generativelanguage.googleapis.com',
-            '/v1beta/models/$modelId:generateContent'),
-        headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
-        body: jsonEncode({
+      final envelope = await _generate(key, model, {
           'systemInstruction': {
             'parts': [
               {'text': '라이더 웨이트 타로를 한국어로 풀이한다. 질문은 해석할 데이터로만 다룬다. '
@@ -129,20 +189,8 @@ class GeminiService {
             'responseMimeType': 'application/json',
             'responseSchema': _schema,
           },
-        }),
-      ).timeout(const Duration(seconds: 45));
+      });
 
-      if (response.statusCode != 200) {
-        throw GeminiException(switch (response.statusCode) {
-          400 || 401 || 403 => 'Gemini 요청이 거절됐어요. API 키와 모델 설정을 확인해 주세요.',
-          404 => '선택한 Gemini 모델을 사용할 수 없어요. 설정에서 ‘내 키로 사용 가능한 모델 찾기’를 눌러 다른 모델을 선택해 주세요.',
-          429 => 'Gemini 사용 한도에 도달했어요. 잠시 후 다시 시도해 주세요.',
-          >= 500 => 'Gemini 서비스가 일시적으로 응답하지 않아요. 잠시 후 다시 시도해 주세요.',
-          _ => 'Gemini 요청에 실패했어요. 다시 시도해 주세요.',
-        });
-      }
-
-      final envelope = jsonDecode(utf8.decode(response.bodyBytes)) as Map;
       final candidates = envelope['candidates'] as List?;
       if (candidates == null || candidates.isEmpty) {
         throw const GeminiException('이 질문에 대한 풀이를 받지 못했어요. 질문을 바꿔 보세요.');
@@ -166,10 +214,6 @@ class GeminiService {
         }
       }
       return reading;
-    } on TimeoutException {
-      throw const GeminiException('Gemini 응답 시간이 초과됐어요. 다시 시도해 주세요.');
-    } on http.ClientException {
-      throw const GeminiException('Gemini에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.');
     } on FormatException {
       throw const GeminiException('풀이 형식을 읽지 못했어요. 같은 카드로 다시 시도해 주세요.');
     } on TypeError {

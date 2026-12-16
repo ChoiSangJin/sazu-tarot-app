@@ -24,6 +24,9 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _loadingModels = false;
   bool _visible = false;
   bool _saving = false;
+  bool _testing = false;
+  String? _testResult;
+  bool get _busy => _saving || _loadingModels || _testing;
 
   @override
   void initState() {
@@ -78,6 +81,28 @@ class _SettingsPageState extends State<SettingsPage> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
   }
 
+  Future<void> _testConnection() async {
+    final service = context.read<GeminiService>();
+    final model = _model == _custom ? _customModel.text : _model;
+    setState(() {
+      _testing = true;
+      _testResult = null;
+    });
+    var result = '연결 성공. 선택한 모델에서 응답을 받았어요.';
+    try {
+      await service.testConnection(_key.text, model);
+    } on GeminiException catch (error) {
+      result = error.message;
+    } finally {
+      if (mounted) {
+        setState(() {
+          _testing = false;
+          _testResult = result;
+        });
+      }
+    }
+  }
+
   Future<void> _findModels() async {
     setState(() => _loadingModels = true);
     try {
@@ -110,6 +135,7 @@ class _SettingsPageState extends State<SettingsPage> {
         _model = geminiModelPresets.contains(selected) ? selected : _custom;
         if (_model == _custom) _customModel.text = selected;
         _modelError = null;
+        _testResult = null;
       });
     } on GeminiException catch (error) {
       if (!mounted) return;
@@ -138,7 +164,10 @@ class _SettingsPageState extends State<SettingsPage> {
         obscureText: !_visible,
         autocorrect: false,
         enableSuggestions: false,
-        enabled: !_saving && !_loadingModels,
+        enabled: !_busy,
+        onChanged: (_) {
+          if (_testResult != null) setState(() => _testResult = null);
+        },
         decoration: InputDecoration(
           labelText: 'Gemini API 키',
           suffixIcon: IconButton(
@@ -162,11 +191,12 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           const DropdownMenuItem(value: _custom, child: Text('직접 입력')),
         ],
-        onChanged: _saving || _loadingModels ? null : (value) {
+        onChanged: _busy ? null : (value) {
           if (value == null) return;
           setState(() {
             _model = value;
             _modelError = null;
+            _testResult = null;
           });
         },
       ),
@@ -174,7 +204,7 @@ class _SettingsPageState extends State<SettingsPage> {
         const SizedBox(height: 12),
         TextField(
           controller: _customModel,
-          enabled: !_saving && !_loadingModels,
+          enabled: !_busy,
           autocorrect: false,
           enableSuggestions: false,
           decoration: InputDecoration(
@@ -182,18 +212,28 @@ class _SettingsPageState extends State<SettingsPage> {
             errorText: _modelError,
           ),
           onChanged: (_) {
-            if (_modelError != null) setState(() => _modelError = null);
+            setState(() {
+              _modelError = null;
+              _testResult = null;
+            });
           },
         ),
       ],
       const SizedBox(height: 12),
       OutlinedButton(
-        onPressed: _saving || _loadingModels ? null : _findModels,
+        onPressed: _busy ? null : _findModels,
         child: Text(_loadingModels ? '모델 찾는 중…' : '내 키로 사용 가능한 모델 찾기'),
       ),
       const SizedBox(height: 12),
+      OutlinedButton(
+        onPressed: _busy ? null : _testConnection,
+        child: Text(_testing ? '연결 확인 중…' : '연결 테스트'),
+      ),
+      if (_testResult case final result?)
+        Semantics(liveRegion: true, child: Text(result)),
+      const SizedBox(height: 12),
       FilledButton(
-        onPressed: _saving || _loadingModels ? null : _save,
+        onPressed: _busy ? null : _save,
         child: Text(_saving ? '저장 중…' : '설정 저장'),
       ),
       const SizedBox(height: 12),

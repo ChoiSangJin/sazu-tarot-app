@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../app/theme.dart';
 import '../history/history_store.dart';
+import '../settings/settings_page.dart';
 import '../settings/settings_store.dart';
 import 'gemini_service.dart';
 import 'models.dart';
@@ -202,6 +203,17 @@ class _DrawPageState extends State<_DrawPage> {
           const SizedBox(height: 24),
           if (_error case final error?) ...[
             Semantics(liveRegion: true, child: Text(error)),
+            if (_reading == null)
+              TextButton(
+                onPressed: () => Navigator.push<void>(
+                  context,
+                  MaterialPageRoute(builder: (_) => Scaffold(
+                    appBar: AppBar(title: const Text('Gemini 설정')),
+                    body: const SafeArea(child: SettingsPage()),
+                  )),
+                ),
+                child: const Text('Gemini 설정 수정'),
+              ),
             const SizedBox(height: 12),
           ],
           FilledButton(
@@ -216,10 +228,11 @@ class _DrawPageState extends State<_DrawPage> {
 }
 
 class TarotDrawCard extends StatelessWidget {
-  const TarotDrawCard({super.key, required this.drawn, required this.revealed, required this.reveal});
+  const TarotDrawCard({super.key, required this.drawn, required this.revealed, required this.reveal, this.offline = false});
   final DrawnCard drawn;
   final bool revealed;
   final VoidCallback reveal;
+  final bool offline;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -246,6 +259,7 @@ class TarotDrawCard extends StatelessWidget {
                         key: const ValueKey('front'),
                         card: drawn.card,
                         reversed: drawn.reversed,
+                        offline: offline,
                       )
                     : const ColoredBox(
                         key: ValueKey('back'),
