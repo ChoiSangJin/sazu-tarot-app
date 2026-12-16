@@ -142,7 +142,11 @@ class _ZodiacPageState extends State<ZodiacPage> {
         if (selected == null)
           Text('내 $kind 선택', style: theme.headlineSmall)
         else ...[
-          _FortuneCard(sign: signs[selected], fortune: fortune),
+          _FortuneCard(
+            sign: signs[selected],
+            fortune: fortune,
+            tip: dailyFortuneTip(widget.date, selected, signs[selected].tip),
+          ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -211,10 +215,11 @@ class _ZodiacPageState extends State<ZodiacPage> {
 }
 
 class _FortuneCard extends StatelessWidget {
-  const _FortuneCard({required this.sign, required this.fortune});
+  const _FortuneCard({required this.sign, required this.fortune, required this.tip});
 
   final _Sign sign;
   final String fortune;
+  final String tip;
 
   @override
   Widget build(BuildContext context) {
@@ -262,7 +267,7 @@ class _FortuneCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text('오늘 해 볼 일', style: theme.labelLarge?.copyWith(color: purple)),
           const SizedBox(height: 4),
-          Text(sign.tip),
+          Text(tip),
         ],
       ),
     );

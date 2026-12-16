@@ -7,12 +7,13 @@ import 'tarot_card_art.dart';
 
 class ResultPage extends StatelessWidget {
   const ResultPage({
-    super.key, required this.question, required this.spread, required this.reading,
+    super.key, required this.question, required this.spread, required this.reading, this.onGemini,
   });
 
   final String question;
   final Spread spread;
   final TarotReading reading;
+  final VoidCallback? onGemini;
 
   Widget _section(BuildContext context, String title, List<Widget> children) => Card(
     child: Padding(
@@ -25,12 +26,32 @@ class ResultPage extends StatelessWidget {
     ),
   );
 
+  Future<void> _showCardMeaning(BuildContext context, TarotCard card) =>
+      showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(card.name),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('정방향 · ${card.upright.join(' · ')}'),
+              const SizedBox(height: 12),
+              Text('역방향 · ${card.reversed.join(' · ')}'),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('닫기')),
+          ],
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final deck = context.read<TarotDeck>();
     final byName = {for (final card in deck.cards) card.name: card};
     return Scaffold(
-      appBar: AppBar(title: const Text('타로 풀이')),
+      appBar: AppBar(title: Text(reading.isBasic ? '기본 풀이' : 'Gemini 풀이')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
         children: [
@@ -57,7 +78,17 @@ class ResultPage extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                         child: AspectRatio(
                           aspectRatio: 0.62,
-                          child: TarotCardArt(card: artwork, reversed: card.direction == '역방향'),
+                          child: Semantics(
+                            button: true,
+                            label: '${artwork.name} 카드 의미',
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () => _showCardMeaning(context, artwork),
+                              child: TarotCardArt(
+                                card: artwork, reversed: card.direction == '역방향',
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -67,6 +98,11 @@ class ResultPage extends StatelessWidget {
                     Text(card.direction, style: const TextStyle(color: muted)),
                     const SizedBox(height: 6),
                     Text(card.meaning),
+                    if (byName[card.cardName] case final artwork?)
+                      TextButton(
+                        onPressed: () => _showCardMeaning(context, artwork),
+                        child: const Text('카드 의미 보기'),
+                      ),
                   ])),
                 ],
               ),
@@ -74,6 +110,10 @@ class ResultPage extends StatelessWidget {
           ],
           const SizedBox(height: 12),
           _section(context, '오늘의 행동', [Text(reading.advice)]),
+          if (onGemini != null) ...[
+            const SizedBox(height: 16),
+            OutlinedButton(onPressed: onGemini, child: const Text('Gemini로 자세히 보기')),
+          ],
         ],
       ),
     );
