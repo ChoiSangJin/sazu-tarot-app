@@ -17,6 +17,7 @@ import 'features/settings/settings_store.dart';
 import 'features/tarot/gemini_service.dart';
 import 'features/tarot/models.dart';
 import 'features/tarot/tarot_page.dart';
+import 'features/zodiac/fortune_feed.dart';
 import 'features/zodiac/zodiac_page.dart';
 
 void main() {
@@ -86,6 +87,7 @@ class _TarotAppState extends State<TarotApp> {
           ChangeNotifierProvider(create: (_) => HistoryStore()),
           Provider.value(value: snapshot.requireData),
           Provider(create: (_) => http.Client(), dispose: (_, client) => client.close()),
+          Provider(create: (context) => FortuneFeed(context.read<http.Client>())),
           Provider(create: (context) => GeminiService(context.read<http.Client>())),
         ],
         child: _app(const _Home()),

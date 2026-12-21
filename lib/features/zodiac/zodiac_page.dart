@@ -7,6 +7,7 @@ import '../settings/settings_store.dart';
 import '../share/fortune_share_button.dart';
 import 'animal_sign.dart';
 import 'fortune_details.dart';
+import 'fortune_reading.dart';
 import 'zodiac.dart';
 
 class ZodiacPage extends StatefulWidget {
@@ -146,6 +147,11 @@ class _ZodiacPageState extends State<ZodiacPage> {
           _FortuneCard(
             sign: signs[selected],
             fortune: fortune,
+            reading: FortuneReading(
+              date: widget.date,
+              zodiac: _animal ? null : zodiac,
+              animal: _animal ? animal : null,
+            ),
             tip: fortune.tip ?? dailyFortuneTip(widget.date, selected, signs[selected].tip),
             luckyColor: luckyColorFor(widget.date, selected + (_animal ? Zodiac.values.length : 0)),
           ),
@@ -220,12 +226,14 @@ class _FortuneCard extends StatelessWidget {
   const _FortuneCard({
     required this.sign,
     required this.fortune,
+    required this.reading,
     required this.tip,
     required this.luckyColor,
   });
 
   final _Sign sign;
   final FortuneTheme fortune;
+  final Widget reading;
   final LuckyColor luckyColor;
   final String tip;
 
@@ -269,7 +277,7 @@ class _FortuneCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Text(fortune.text, style: theme.titleLarge?.copyWith(height: 1.4)),
+          reading,
           const SizedBox(height: 14),
           const Divider(),
           const SizedBox(height: 6),

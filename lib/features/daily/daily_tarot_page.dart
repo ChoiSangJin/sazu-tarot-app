@@ -5,7 +5,7 @@ import '../../app/theme.dart';
 import '../share/fortune_share_button.dart';
 import '../tarot/models.dart';
 import '../tarot/tarot_page.dart';
-import '../zodiac/zodiac.dart';
+import '../zodiac/fortune_reading.dart';
 import 'daily_tarot.dart';
 
 class DailyTarotPage extends StatefulWidget {
@@ -35,15 +35,7 @@ class _DailyTarotPageState extends State<DailyTarotPage> {
         Card(
           child: Padding(
             padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('오늘의 한 줄 운세',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(color: gold)),
-                const SizedBox(height: 6),
-                Text(dailyFortune(widget.date)),
-              ],
-            ),
+            child: FortuneReading(date: widget.date),
           ),
         ),
         const SizedBox(height: 16),

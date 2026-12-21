@@ -1,0 +1,62 @@
+name: Publish daily fortunes
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '23 14 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-fortunes.yml'
+      - 'tool/prepare_daily_fortunes.dart'
+      - 'lib/features/zodiac/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-fortunes-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: ${{ github.event_name != 'pull_request' }}
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.10.4'
+      - name: Generate and verify daily readings
+        run: |
+          dart --disable-dart-dev tool/prepare_daily_fortunes.dart > "$RUNNER_TEMP/daily-v1.json"
+          jq -e '
+            length == 6 and all(.[];
+              length == 25 and all(.[];
+                keys == ["money", "overview", "relationships", "work"] and
+                all(.[]; type == "string" and length > 0)
+              )
+            )
+          ' "$RUNNER_TEMP/daily-v1.json"
+      - name: Publish prepared JSON
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          blob=$(git hash-object -w "$RUNNER_TEMP/daily-v1.json")
+          tree=$(printf '100644 blob %s\tdaily-v1.json\n' "$blob" | git mktree)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parents=()
+          previous=$(git ls-remote origin refs/heads/daily-fortune-data)
+          if [[ -n "$previous" ]]; then
+            git fetch --no-tags origin refs/heads/daily-fortune-data
+            if [[ $(git rev-parse 'FETCH_HEAD^{tree}') == "$tree" ]]; then
+              exit 0
+            fi
+            parents=(-p FETCH_HEAD)
+          fi
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m 'Publish daily fortunes')
+          git push origin "$commit:refs/heads/daily-fortune-data"
