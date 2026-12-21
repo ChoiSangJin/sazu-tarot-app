@@ -121,7 +121,7 @@ class GeminiService {
       }
       return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     } on TimeoutException {
-      throw const GeminiException('Gemini 응답을 제시간에 받지 못했어요. 같은 카드로 다시 요청하거나 기본 풀이를 열 수 있어요.');
+      throw const GeminiException('Gemini 응답을 제시간에 받지 못했어요. 같은 카드로 다시 요청할 수 있어요.');
     } on http.ClientException {
       throw const GeminiException('인터넷 연결을 확인하고 다시 시도해 주세요.');
     }
