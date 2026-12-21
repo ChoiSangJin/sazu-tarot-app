@@ -61,9 +61,9 @@ void main() {
     await tester.pumpWidget(MultiProvider(
       providers: [
         Provider.value(value: const TarotDeck([])),
-        Provider<HistoryStore>.value(value: history),
+        ChangeNotifierProvider<HistoryStore>.value(value: history),
         Provider<GeminiService>.value(value: gemini),
-        Provider.value(value: settings),
+        ChangeNotifierProvider.value(value: settings),
       ],
       child: const MaterialApp(
         home: ResultPage(question: '뭘 먼저 해 볼까요?', spread: Spread.single, reading: basic, drawnCards: drawn),
