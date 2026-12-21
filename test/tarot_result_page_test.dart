@@ -11,6 +11,8 @@ import 'package:sazu_tarot_app/features/tarot/models.dart';
 import 'package:sazu_tarot_app/features/tarot/result_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+class _Preferences extends Fake implements SharedPreferencesAsync {}
+
 class _History extends HistoryStore {
   final readings = <TarotReading>[];
 
@@ -55,7 +57,7 @@ void main() {
     );
     final history = _History();
     final gemini = _Gemini();
-    final settings = SettingsStore(SharedPreferencesAsync())..apiKey = 'test-key';
+    final settings = SettingsStore(_Preferences())..apiKey = 'test-key';
     await tester.pumpWidget(MultiProvider(
       providers: [
         Provider.value(value: const TarotDeck([])),

@@ -220,9 +220,9 @@ class _ResultPageState extends State<ResultPage> {
           ] else if (_loading) ...[
             const LinearProgressIndicator(),
             const SizedBox(height: 8),
-            const Semantics(
+            Semantics(
               liveRegion: true,
-              child: Text('Gemini가 맞춤 풀이를 준비하고 있어요.'),
+              child: const Text('Gemini가 맞춤 풀이를 준비하고 있어요.'),
             ),
           ] else ...[
             if (_error case final error?)
