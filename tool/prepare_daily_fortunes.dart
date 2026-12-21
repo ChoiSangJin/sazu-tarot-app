@@ -1,3 +1,6 @@
+// The publisher runs on standalone Dart without a Flutter package config.
+// ignore_for_file: avoid_relative_lib_imports
+
 import 'dart:convert';
 import 'dart:io';
 
