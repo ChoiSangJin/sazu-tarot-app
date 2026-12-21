@@ -4,11 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../app/theme.dart';
-import '../history/history_store.dart';
-import '../settings/settings_page.dart';
-import '../settings/settings_store.dart';
 import 'basic_reading.dart';
-import 'gemini_service.dart';
 import 'models.dart';
 import 'result_page.dart';
 import 'tarot_card_art.dart';
@@ -121,155 +117,52 @@ class _DrawPage extends StatefulWidget {
 
 class _DrawPageState extends State<_DrawPage> {
   final _revealed = <int>{};
-  bool _busy = false;
-  String? _error;
-  bool _geminiError = false;
-  bool _waitingForGemini = false;
-  bool _showGeminiSettings = false;
-  TarotReading? _reading;
-  TarotReading? _savedBasic;
 
-  Future<void> _editSettings() => Navigator.push<void>(
-    context,
-    MaterialPageRoute(builder: (_) => Scaffold(
-      appBar: AppBar(title: const Text('Gemini 설정')),
-      body: const SafeArea(child: SettingsPage()),
-    )),
-  );
+  void _reveal(int index) {
+    if (_revealed.contains(index)) return;
+    setState(() => _revealed.add(index));
+    if (_revealed.length != widget.cards.length) return;
 
-  Future<void> _interpret({required bool useGemini}) async {
-    final settings = context.read<SettingsStore>();
-    if (useGemini && settings.apiKey.isEmpty) {
-      await _editSettings();
-      return;
-    }
-    final service = context.read<GeminiService>();
-    final history = context.read<HistoryStore>();
-    setState(() {
-      _error = null;
-      _geminiError = false;
-      _showGeminiSettings = false;
-      _waitingForGemini = useGemini;
-      _busy = true;
-    });
-    try {
-      final pending = _reading;
-      final reading = !useGemini && _savedBasic != null
-          ? _savedBasic!
-          : pending != null && pending.isBasic != useGemini
-          ? pending
-          : useGemini
-              ? await service.interpret(
-                  key: settings.apiKey, model: settings.model,
-                  question: widget.question, cards: widget.cards,
-                )
-              : basicReading(widget.topic, widget.cards);
-      _reading = reading;
-      if (!identical(reading, _savedBasic)) {
-        await history.save(widget.question, widget.spread, reading);
-        if (reading.isBasic) _savedBasic = reading;
-      }
-      if (!mounted) return;
-      if (reading.isBasic) {
-        final upgrade = await Navigator.push<bool>(context, MaterialPageRoute(
-          builder: (context) => ResultPage(
-            question: widget.question,
-            spread: widget.spread,
-            reading: reading,
-            onGemini: () => Navigator.pop(context, true),
-          ),
-        ));
-        if (mounted && upgrade == true) {
-          setState(() => _busy = false);
-          await _interpret(useGemini: true);
-        }
-        return;
-      }
-      Navigator.pushReplacement<void, void>(context, MaterialPageRoute(
-        builder: (_) => ResultPage(
-          question: widget.question, spread: widget.spread, reading: reading,
-        ),
-      ));
-    } on GeminiException catch (error) {
-      if (mounted) {
-        setState(() {
-          _error = error.message;
-          _geminiError = true;
-          _showGeminiSettings = error.checkSettings;
-        });
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() => _error = '풀이를 기기에 저장할 수 없어요. 다시 저장해 주세요.');
-      }
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+    final reading = basicReading(widget.topic, widget.cards);
+    Navigator.pushReplacement<void, void>(context, MaterialPageRoute(
+      builder: (_) => ResultPage(
+        question: widget.question,
+        spread: widget.spread,
+        reading: reading,
+        drawnCards: widget.cards,
+      ),
+    ));
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: !_busy,
-    child: Scaffold(
-      appBar: AppBar(title: const Text('카드 펼치기'), automaticallyImplyLeading: !_busy),
-      body: ListView(
-        padding: const EdgeInsets.all(24),
-        children: [
-          Text(widget.question, style: Theme.of(context).textTheme.headlineSmall),
-          const SizedBox(height: 8),
-          Text(_revealed.length == widget.cards.length
-              ? '카드를 모두 확인했어요.' : '카드를 탭해 한 장씩 뒤집으세요.'),
-          const SizedBox(height: 24),
-          LayoutBuilder(builder: (context, constraints) => Wrap(
-            alignment: WrapAlignment.center, spacing: 12, runSpacing: 16,
-            children: [
-              for (final (index, drawn) in widget.cards.indexed)
-                SizedBox(
-                  width: math.min(
-                    160.0,
-                    widget.cards.length == 1
-                        ? constraints.maxWidth
-                        : (constraints.maxWidth - 24) / 3,
-                  ),
-                  child: TarotDrawCard(
-                    drawn: drawn, revealed: _revealed.contains(index),
-                    reveal: () => setState(() => _revealed.add(index)),
-                  ),
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('카드 펼치기')),
+    body: ListView(
+      padding: const EdgeInsets.all(24),
+      children: [
+        Text(widget.question, style: Theme.of(context).textTheme.headlineSmall),
+        const SizedBox(height: 8),
+        const Text('카드를 탭해 한 장씩 뒤집으세요.'),
+        const SizedBox(height: 24),
+        LayoutBuilder(builder: (context, constraints) => Wrap(
+          alignment: WrapAlignment.center, spacing: 12, runSpacing: 16,
+          children: [
+            for (final (index, drawn) in widget.cards.indexed)
+              SizedBox(
+                width: math.min(
+                  160.0,
+                  widget.cards.length == 1
+                      ? constraints.maxWidth
+                      : (constraints.maxWidth - 24) / 3,
                 ),
-            ],
-          )),
-          const SizedBox(height: 24),
-          if (_error case final error?) ...[
-            Semantics(liveRegion: true, child: Text(error)),
-            if (_showGeminiSettings)
-              TextButton(
-                onPressed: _busy ? null : _editSettings,
-                child: const Text('Gemini 설정 수정'),
+                child: TarotDrawCard(
+                  drawn: drawn, revealed: _revealed.contains(index),
+                  reveal: () => _reveal(index),
+                ),
               ),
-            const SizedBox(height: 12),
           ],
-          FilledButton(
-            onPressed: _busy || _revealed.length != widget.cards.length
-                ? null : () => _interpret(useGemini: false),
-            child: const Text('기본 풀이'),
-          ),
-          OutlinedButton(
-            onPressed: _busy || _revealed.length != widget.cards.length
-                ? null : () => _interpret(useGemini: true),
-            child: Text(_geminiError ? '같은 카드로 Gemini 재시도' : 'Gemini로 자세히 보기'),
-          ),
-          if (_busy) ...[
-            const LinearProgressIndicator(),
-            if (_waitingForGemini) ...[
-              const SizedBox(height: 8),
-              Semantics(
-                liveRegion: true,
-                child: const Text('Gemini가 풀이를 작성하고 있어요. 최대 75초까지 걸릴 수 있어요.'),
-              ),
-            ],
-          ],
-        ],
-      ),
+        )),
+      ],
     ),
   );
 }
